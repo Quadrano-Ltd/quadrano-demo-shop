@@ -24,6 +24,30 @@
       "status": "resolved",
       "step_id": null,
       "summary_json": null
+    },
+    {
+      "created_at": "2026-12-01T22:14:16.383625Z",
+      "decision_id": "01M8STRG1YQNNEBCKB9FVTHP53",
+      "final_answer": "Temporary detached git worktree of quadrano-web at 809caf0f, outside both repos, removed afterwards; the Product Owner's quadrano-web checkout (main at c44ace3d with a local AGENTS.md edit) is left untouched",
+      "input_key": "fixture_regeneration_route",
+      "mission_id": "01M8ST2B3VPTT0SWCW2QM4F85G",
+      "mission_slug": "console-format-v2-01M8ST2B",
+      "opened_by": "cli",
+      "options": [
+        "Temporary detached git worktree of quadrano-web at 809caf0f, outside both repos, removed afterwards; your checkout untouched",
+        "Product Owner fast-forwards quadrano-web main to 809caf0f first; generate from that checkout",
+        "Other"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "Your local quadrano-web checkout is on main at c44ace3d (it does not yet contain 809caf0f) and has an uncommitted edit to apps/web/AGENTS.md. How should the v2 snippet fixtures be regenerated?",
+      "rationale": null,
+      "resolved_at": "2026-12-01T22:15:15.858102Z",
+      "resolved_by": null,
+      "slot_key": "plan.fixtures.regeneration-route",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
     }
   ],
   "mission_id": "01M8ST2B3VPTT0SWCW2QM4F85G",
