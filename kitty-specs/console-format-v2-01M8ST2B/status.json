@@ -1,7 +1,7 @@
 {
-  "event_count": 7,
-  "last_event_id": "01M8SVXY521G8S72SP9924HMP2",
-  "materialized_at": "2026-12-01T22:34:43.234584+00:00",
+  "event_count": 8,
+  "last_event_id": "01M8SVXZFZHMD3N3D0ZGKH4JQ7",
+  "materialized_at": "2026-12-01T22:34:44.607663+00:00",
   "mission_number": "",
   "mission_slug": "console-format-v2-01M8ST2B",
   "mission_type": "",
@@ -15,7 +15,7 @@
     "for_review": 0,
     "in_progress": 0,
     "in_review": 0,
-    "planned": 7
+    "planned": 8
   },
   "work_packages": {
     "WP01": {
@@ -66,6 +66,13 @@
       "lane": "planned",
       "last_event_id": "01M8SVXY521G8S72SP9924HMP2",
       "last_transition_at": "2026-12-01T22:34:43.234584+00:00"
+    },
+    "WP08": {
+      "actor": "finalize-tasks",
+      "force_count": 0,
+      "lane": "planned",
+      "last_event_id": "01M8SVXZFZHMD3N3D0ZGKH4JQ7",
+      "last_transition_at": "2026-12-01T22:34:44.607663+00:00"
     }
   }
 }
