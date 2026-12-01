@@ -1,0 +1,31 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-12-01T22:04:28.229854Z",
+      "decision_id": "01M8ST6HP56GWZ2XF7PWENMTEA",
+      "final_answer": "Supersede with this mission's own contracts; add a one-line superseded-by note to each old contract (v1 text kept intact, as charter 1.1.0 did for demo-shop FR-003); charter points to the new ones; push shapes stay governed by demo-shop datalayer-pushes.md",
+      "input_key": "v1_contract_handling",
+      "mission_id": "01M8ST2B3VPTT0SWCW2QM4F85G",
+      "mission_slug": "console-format-v2-01M8ST2B",
+      "opened_by": "cli",
+      "options": [
+        "Supersede with this mission's own contracts; add a one-line superseded-by note to each old contract; charter points to the new ones",
+        "Supersede with no edits at all to the old contracts",
+        "Edit the old contracts in place",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "How should the two v1 contracts (demo-shop datalayer-pushes.md expected Console text; on-page-results-mirror console-capture.md recognised shapes) be handled?",
+      "rationale": null,
+      "resolved_at": "2026-12-01T22:05:08.453726Z",
+      "resolved_by": null,
+      "slot_key": "specify.contracts.supersede-v1",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01M8ST2B3VPTT0SWCW2QM4F85G",
+  "version": 1
+}
