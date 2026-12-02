@@ -111,6 +111,9 @@
       "last_event_id": "01M8WE5W0DHA7MDEG0G19AA4GP",
       "last_transition_at": "2026-12-02T22:32:06.413518+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review: regenerated both offline snippet fixtures as Console output format v2 at quadrano-web 809caf0f; rule tables byte-identical; pnpm gates exit 0"
+      ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
       "shell_pid": 14776,
