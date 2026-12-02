@@ -159,7 +159,8 @@
       "last_transition_at": "2026-12-02T22:58:58.498992+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "- 2026-12-02T22:56:24Z – copilot – shell_pid=11200 – Green: pnpm exec playwright test e2e/offline-mode.spec.ts --project=offline => 7 passed (0 failed, 0 skipped). v1-fixture break (git restore --source=d007de3 --worktree -- e2e/fixtures/offline-snippet-*.txt, then same test): 2 failed / 2 expected, 5 passed. Failing tests: (1) before-step-8 snippet: each button logs its contract line — received '✓ add_to_cart', expected 'Quadrano · ✓ add_to_cart'; (2) after-step-8 snippet: purchase · Correct logs the coupon line only — received '✗ purchase · 1 error', expected 'Quadrano · ✗ purchase · 1 error'. Fixtures reverted via git restore --worktree; only e2e/offline-mode.spec.ts remains modified."
+        "- 2026-12-02T22:56:24Z – copilot – shell_pid=11200 – Green: pnpm exec playwright test e2e/offline-mode.spec.ts --project=offline => 7 passed (0 failed, 0 skipped). v1-fixture break (git restore --source=d007de3 --worktree -- e2e/fixtures/offline-snippet-*.txt, then same test): 2 failed / 2 expected, 5 passed. Failing tests: (1) before-step-8 snippet: each button logs its contract line — received '✓ add_to_cart', expected 'Quadrano · ✓ add_to_cart'; (2) after-step-8 snippet: purchase · Correct logs the coupon line only — received '✗ purchase · 1 error', expected 'Quadrano · ✗ purchase · 1 error'. Fixtures reverted via git restore --worktree; only e2e/offline-mode.spec.ts remains modified.",
+        "Ready for review"
       ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
