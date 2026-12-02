@@ -30,7 +30,8 @@
       "last_transition_at": "2026-12-02T22:15:07.749010+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "Ready for review. charter.md -> 2.0.0 (6 current-rule replacements + 2.0.0 amendment-log row); charter.yaml QDR-005 -> contract 1.2 / Console output format v2. pnpm gates exit 0. Agreement grep clean (v1 only in amendment-log rows). Caveat: spec-kitty charter context reads the canonical main checkout (FR-010 worktree-transparency) so it renders v1 until the mission PR merges; the lane charter.md sections are verified v2 directly."
+        "Ready for review. charter.md -> 2.0.0 (6 current-rule replacements + 2.0.0 amendment-log row); charter.yaml QDR-005 -> contract 1.2 / Console output format v2. pnpm gates exit 0. Agreement grep clean (v1 only in amendment-log rows). Caveat: spec-kitty charter context reads the canonical main checkout (FR-010 worktree-transparency) so it renders v1 until the mission PR merges; the lane charter.md sections are verified v2 directly.",
+        "Review passed: Charter 2.0.0 matches charter-amendment.md word-for-word (version line, six current-rule locations, 2.0.0 log row appended, 1.0.0-1.2.0 rows unchanged, headings unchanged); charter.yaml QDR-005 names contract 1.2 and nothing else changed; agreement grep clean; pnpm gates all 4 passed; commit scoped docs(WP01) with reasoning and Agent trailer; scope limited to .kittify/charter/charter.md and charter.yaml."
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
