@@ -18,10 +18,11 @@ Our own compiler output; nothing copied from a non-public source and no prior
 venture named.
 
 - Generator: a transient vitest script inside `@quadrano/compiler`
-  (`tests/generate-offline-snippets.test.ts`), run and then deleted so it never
-  lands in a commit.
+  (`tests/generate-offline-snippets.test.ts`), run in a temporary detached
+  worktree and never committed.
 - Command: `pnpm --filter @quadrano/compiler exec vitest run tests/generate-offline-snippets.test.ts`
-- `quadrano-web` commit: `c15b3af43280a053fce4f14c3014d3e986a43f8b`
-- Generated at: 2026-11-03 (UTC)
+- `quadrano-web` commit: `809caf0fdcdc96954f5f255f7c1bb2b3f3399c35` (Console output format v2, published-artefact contract 1.2)
+- Generated at: 2026-12-01 (UTC)
 - `specId`: `abcd2345efgh` (M02 frozen `[a-z2-7]{12}` format)
-- `builtAt` (fixed for reproducibility): `2026-11-03T00:00:00.000Z`
+- `builtAt` (fixed for reproducibility): `2026-12-01T00:00:00.000Z`
+- Verified: each rule table is byte-identical to the format v1 fixtures built at `c15b3af4…` (2026-11-03); only the runtime body, its hash and `builtAt` changed.
