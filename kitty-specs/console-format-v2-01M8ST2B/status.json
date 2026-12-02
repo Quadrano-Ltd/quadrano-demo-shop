@@ -1,20 +1,20 @@
 {
-  "event_count": 29,
-  "last_event_id": "01M8WEAHYGS6E1ZQQ4NPNQH0QV",
-  "materialized_at": "2026-12-02T22:34:39.952743+00:00",
+  "event_count": 30,
+  "last_event_id": "01M8WEDWSVY8A5ZBM2VWKRV4FY",
+  "materialized_at": "2026-12-02T22:36:29.371454+00:00",
   "mission_number": "",
   "mission_slug": "console-format-v2-01M8ST2B",
   "mission_type": "",
   "schema_version": 2,
   "summary": {
-    "approved": 1,
+    "approved": 2,
     "blocked": 0,
     "canceled": 0,
     "claimed": 0,
     "done": 0,
     "for_review": 0,
     "in_progress": 0,
-    "in_review": 4,
+    "in_review": 3,
     "planned": 3
   },
   "work_packages": {
@@ -53,18 +53,24 @@
     "WP02": {
       "actor": "copilot",
       "agent": "copilot",
-      "agent_profile": "reviewer-renata",
-      "agent_profile_version": "1.0",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "copilot",
-      "lane": "in_review",
-      "last_event_id": "01M8WE88C720V0K6ARQTWP2726",
-      "last_transition_at": "2026-12-02T22:33:24.615185+00:00",
+      "lane": "approved",
+      "last_event_id": "01M8WEDWSVY8A5ZBM2VWKRV4FY",
+      "last_transition_at": "2026-12-02T22:36:29.371454+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
         "Ready for review"
       ],
       "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "feedback_path": "C:\\Users\\barry_quadrano\\gh\\quadrano-demo-shop\\.worktrees\\console-format-v2-01M8ST2B-coord\\kitty-specs\\console-format-v2-01M8ST2B\\tasks\\WP02-contract-hand-over-lines\\review-cycle-1.md",
+        "reference": "review-cycle://console-format-v2-01M8ST2B/WP02-contract-hand-over-lines/review-cycle-1.md",
+        "reviewer": "copilot",
+        "verdict": "approved"
+      },
       "role": "reviewer",
       "shell_pid": 8604,
       "shell_pid_created_at": "1796250788.4613445",
