@@ -1,7 +1,7 @@
 {
-  "event_count": 21,
-  "last_event_id": "01M8WDD39T4FPSP7D6PHT40BDA",
-  "materialized_at": "2026-12-02T22:18:34.591824+00:00",
+  "event_count": 29,
+  "last_event_id": "01M8WEAHYGS6E1ZQQ4NPNQH0QV",
+  "materialized_at": "2026-12-02T22:34:39.952743+00:00",
   "mission_number": "",
   "mission_slug": "console-format-v2-01M8ST2B",
   "mission_type": "software-dev",
@@ -13,8 +13,8 @@
     "claimed": 0,
     "done": 0,
     "for_review": 0,
-    "in_progress": 4,
-    "in_review": 0,
+    "in_progress": 0,
+    "in_review": 4,
     "planned": 3
   },
   "work_packages": {
@@ -53,50 +53,78 @@
     "WP02": {
       "actor": "copilot",
       "agent": "copilot",
-      "agent_profile": "architect-alphonso",
+      "agent_profile": "reviewer-renata",
       "agent_profile_version": "1.0",
       "force_count": 0,
       "implementer_of_record": "copilot",
-      "lane": "in_progress",
-      "last_event_id": "01M8WD9S2MTQRDMDY650ESKBJZ",
-      "last_transition_at": "2026-12-02T22:16:45.747278+00:00",
+      "lane": "in_review",
+      "last_event_id": "01M8WE88C720V0K6ARQTWP2726",
+      "last_transition_at": "2026-12-02T22:33:24.615185+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review"
+      ],
       "provider": "__resolved_provider_absent__",
-      "role": "implementer",
-      "shell_pid": 11440,
-      "shell_pid_created_at": "1796249787.5829704"
+      "role": "reviewer",
+      "shell_pid": 8604,
+      "shell_pid_created_at": "1796250788.4613445",
+      "subtasks": {
+        "T005": "done",
+        "T006": "done",
+        "T007": "done"
+      }
     },
     "WP03": {
       "actor": "copilot",
       "agent": "copilot",
-      "agent_profile": "frontend-freddy",
+      "agent_profile": "reviewer-renata",
       "agent_profile_version": "1.0",
       "force_count": 0,
       "implementer_of_record": "copilot",
-      "lane": "in_progress",
-      "last_event_id": "01M8WDAW84Q4YZT1TWKWMWKB6E",
-      "last_transition_at": "2026-12-02T22:17:21.785100+00:00",
+      "lane": "in_review",
+      "last_event_id": "01M8WE90C0X7H8FC9BSF1KKHBZ",
+      "last_transition_at": "2026-12-02T22:33:49.184676+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review: pnpm gates exit 0 (4/4 passed), pnpm verify:results exit 0 (13 ok), throwaway contract spec 6/6 passed and deleted, committed e2e expected-red pending WP04/WP06."
+      ],
       "provider": "__resolved_provider_absent__",
-      "role": "implementer",
-      "shell_pid": 11960,
-      "shell_pid_created_at": "1796249812.9271128"
+      "role": "reviewer",
+      "shell_pid": 27724,
+      "shell_pid_created_at": "1796250813.0517795",
+      "subtasks": {
+        "T008": "done",
+        "T009": "done",
+        "T010": "done",
+        "T011": "done",
+        "T012": "done"
+      }
     },
     "WP04": {
       "actor": "copilot",
       "agent": "copilot",
-      "agent_profile": "implementer-ivan",
+      "agent_profile": "reviewer-renata",
       "agent_profile_version": "1.0",
       "force_count": 0,
       "implementer_of_record": "copilot",
-      "lane": "in_progress",
-      "last_event_id": "01M8WDC2XGQXKTCGZ9KH0J9F54",
-      "last_transition_at": "2026-12-02T22:18:01.407411+00:00",
+      "lane": "in_review",
+      "last_event_id": "01M8WE9S2XHMA86WAM2R2SNPME",
+      "last_transition_at": "2026-12-02T22:34:14.493701+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review: regenerated both offline snippet fixtures as Console output format v2 at quadrano-web 809caf0f; rule tables byte-identical; pnpm gates exit 0"
+      ],
       "provider": "__resolved_provider_absent__",
-      "role": "implementer",
-      "shell_pid": 14776,
-      "shell_pid_created_at": "1796249856.0635614"
+      "role": "reviewer",
+      "shell_pid": 13236,
+      "shell_pid_created_at": "1796250840.0426028",
+      "subtasks": {
+        "T013": "done",
+        "T014": "done",
+        "T015": "done",
+        "T016": "done",
+        "T017": "done"
+      }
     },
     "WP05": {
       "actor": "finalize-tasks",
@@ -115,18 +143,27 @@
     "WP07": {
       "actor": "copilot",
       "agent": "copilot",
-      "agent_profile": "implementer-ivan",
+      "agent_profile": "reviewer-renata",
       "agent_profile_version": "1.0",
       "force_count": 0,
       "implementer_of_record": "copilot",
-      "lane": "in_progress",
-      "last_event_id": "01M8WDD39T4FPSP7D6PHT40BDA",
-      "last_transition_at": "2026-12-02T22:18:34.591824+00:00",
+      "lane": "in_review",
+      "last_event_id": "01M8WEAHYGS6E1ZQQ4NPNQH0QV",
+      "last_transition_at": "2026-12-02T22:34:39.952743+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review"
+      ],
       "provider": "__resolved_provider_absent__",
-      "role": "implementer",
-      "shell_pid": 17640,
-      "shell_pid_created_at": "1796249893.138343"
+      "role": "reviewer",
+      "shell_pid": 24144,
+      "shell_pid_created_at": "1796250865.650607",
+      "subtasks": {
+        "T027": "done",
+        "T028": "done",
+        "T029": "done",
+        "T030": "done"
+      }
     },
     "WP08": {
       "actor": "finalize-tasks",
