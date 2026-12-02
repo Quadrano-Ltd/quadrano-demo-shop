@@ -85,6 +85,9 @@
       "last_event_id": "01M8WDVM0K1BJT3J1CYWAFQPFK",
       "last_transition_at": "2026-12-02T22:26:30.547847+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review: pnpm gates exit 0 (4/4 passed), pnpm verify:results exit 0 (13 ok), throwaway contract spec 6/6 passed and deleted, committed e2e expected-red pending WP04/WP06."
+      ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
       "shell_pid": 11960,
