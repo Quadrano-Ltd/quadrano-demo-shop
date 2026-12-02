@@ -93,7 +93,8 @@
       "last_transition_at": "2026-12-02T22:37:07.183685+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "Ready for review: pnpm gates exit 0 (4/4 passed), pnpm verify:results exit 0 (13 ok), throwaway contract spec 6/6 passed and deleted, committed e2e expected-red pending WP04/WP06."
+        "Ready for review: pnpm gates exit 0 (4/4 passed), pnpm verify:results exit 0 (13 ok), throwaway contract spec 6/6 passed and deleted, committed e2e expected-red pending WP04/WP06.",
+        "Review passed: constants match contracts/results-recognition.md char-for-char (BANNER_MARK v2, ANY_BANNER, GROUP_SHAPE v2); copyInfoWarn v2-only banner branch correct (other formats dropped, bannerSeen unchanged); copyGroupCollapsed exactly 6 args v2 shape; no v1 path (no length===4/format v1); vite.config.ts untouched; pnpm gates and pnpm verify:results both green; WP03 commit scopes to console-mirror.ts only."
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
