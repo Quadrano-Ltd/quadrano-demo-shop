@@ -159,7 +159,8 @@
       "last_transition_at": "2026-12-02T22:37:02.066044+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "Ready for review"
+        "Ready for review",
+        "Review passed: README stage-loop, scenario table and newsletter_signup headers are all v2 (Quadrano prefix); paraphrases unchanged (FR-013); regex tip replaced with plain Quadrano filter; Q&A describes v2 as current; exact-text link resolves to contracts/console-output.md; no regex/v1/frozen fragments remain; pnpm gates green (lint, build, no-secrets, provenance); WP07 commit touches only README.md."
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
