@@ -14,5 +14,7 @@
   "purpose_tldr": "Move the demo shop from Console output format v1 to v2 so its Results view, checks and docs match what Quadrano's runtime now writes.",
   "slug": "console-format-v2-01M8ST2B",
   "target_branch": "feat/console-format-v2",
-  "topology": "coord"
+  "topology": "coord",
+  "vcs": "git",
+  "vcs_locked_at": "2026-12-02T21:56:17.764353+00:00"
 }
