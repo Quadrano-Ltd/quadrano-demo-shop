@@ -73,7 +73,7 @@ Make `e2e/offline-mode.spec.ts` test what the v2 runtime now writes: the **whole
 - `EXPECTED_SCENARIOS[*].group` and the coupon test's expectation are the v2 headers from [`contracts/console-output.md`](../contracts/console-output.md), typed verbatim.
 - Every `details` array is byte-for-byte unchanged.
 - The header comment points at this mission's `console-output.md` (and still at demo-shop `datalayer-pushes.md` for push shapes, if it mentions shapes).
-- `pnpm test:e2e --project=offline` passes with 0 failed and 0 skipped (the `results-offline.spec.ts` tests in that project need WP03 too; see Context).
+- `pnpm exec playwright test e2e/offline-mode.spec.ts --project=offline` passes with 0 failed and 0 skipped (the whole offline project also needs WP03, and WP08 runs it; see Context).
 - With the v1 fixtures restored temporarily, both header tests fail on the missing `Quadrano · ` label; the evidence is in the Activity Log; the break is reverted and never committed.
 
 ## Context & Constraints

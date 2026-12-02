@@ -4,6 +4,8 @@ Proposed by the Architect under QDR-007. Covers FR-001, FR-002 and C-003. The Pr
 
 **Why major:** a rule changes. The contract the shop depends on moves from version 1.0 (Console output format v1) to version 1.2 (Console output format v2), and the expected text reviewers compare against changes with it.
 
+**Date:** 2026-12-01 is the amendment's date (contract 1.2 was released and the Product Owner confirmed the change that day). The Charter is ratified when the pull request merges, as its version line says, so the date is not changed at merge.
+
 The headings Spec Kitty injects word for word (*Policy Summary*, *Terminology Canon*, *Code Review Checklist*, *Regression Vigilance*) stay exactly as they are.
 
 ## `charter.md` — replacements
@@ -41,14 +43,14 @@ The rest of the description, and every other directive, is unchanged.
 ## Agreement check
 
 After the edit:
-- `rg -n "v1\.0|format v1" .kittify/charter/` returns hits only in amendment-log rows dated before 2.0.0;
+- `rg -n "v1\.0|format v1" .kittify/charter/ | rg -v ':\| [0-9]+\.[0-9]+\.[0-9]+ \| 20[0-9]{2}-'` prints nothing: every remaining v1 mention is in an amendment-log row, including the 2.0.0 row's "instead of contract v1.0 (format v1)" (SC-003);
 - both files name contract 1.2 for QDR-005;
 - `spec-kitty charter context --action implement --json` and `--action review --json` show the new Policy Summary, Checklist and Regression Vigilance text (User Story 2's independent test).
 
 ## Commit message (reasoning, QDR-007)
 
 ```
-docs(WPxx): amend Charter to 2.0.0 for Console output format v2
+docs(WP01): amend Charter to 2.0.0 for Console output format v2
 
 Quadrano released Console output format v2 (published-artefact contract 1.2,
 quadrano-web 809caf0f) on 2026-12-01. The Charter still named format v1 and

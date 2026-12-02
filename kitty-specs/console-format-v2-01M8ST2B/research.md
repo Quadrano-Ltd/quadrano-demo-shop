@@ -106,7 +106,7 @@ console.info('%cQuadrano%c · No Event Definition for "%s".', z, "", name)
 
 Each break is made in the worktree, run, and reverted, and is never committed. For each break, the recorded evidence gives the command, the failing test names, and the count of failed against expected. It goes in a new dated section of `docs/release-checks.md` (IC-06).
 **Rationale.** This meets the charter rule "a check that can never fail is removed" with a concrete run per assertion (SC-004: 100% of changed checks).
-**Alternatives considered.** Mutation tooling: rejected, because it would add a dependency (QDR-002) and is heavier than four targeted breaks.
+**Alternatives considered.** Mutation tooling: rejected, because it would add a dependency (QDR-002) and is heavier than three targeted breaks.
 
 ## R-08 — Occurrence map and the bulk-edit review gate
 

@@ -50,7 +50,7 @@
 | T029 | Replace the regex tip with the plain `Quadrano` filter; Q&A describes v2 as current | WP07 | |
 | T030 | Point the "exact text" link at `contracts/console-output.md`; NFR-005 sweep of `README.md` | WP07 | |
 | T031 | Merged tree: gates, `verify:*`, full e2e, test count vs `d007de3` | WP08 | |
-| T032 | FR-009 prove-fail runs on the merged tree (all four breaks), recorded | WP08 | |
+| T032 | FR-009 prove-fail runs on the merged tree (three breaks and an unbroken control), recorded | WP08 | |
 | T033 | NFR-005 stale-text sweep, every remaining hit accounted for by the occurrence map | WP08 | |
 | T034 | Write the new dated section in `docs/release-checks.md`, including the SC-002 entry for the Product Owner | WP08 | |
 | T035 | Pull request description text and sign-off table | WP08 | |
@@ -64,7 +64,7 @@
 **Prompt**: [tasks/WP01-charter-2-0-0.md](tasks/WP01-charter-2-0-0.md) · **Profile**: architect-alphonso · **Est. prompt size**: ~300 lines
 
 **Goal**: Every current Charter rule names Console output format v2 and published-artefact contract 1.2, in both `charter.md` and `charter.yaml`, recorded as major amendment 2.0.0 proposed by the Architect (User Story 2).
-**Independent test**: `spec-kitty charter context --action implement --json` and `--action review --json` show format v2 / contract 1.2 in Policy Summary, Checklist item 6 and Regression Vigilance; `rg -n "v1\.0|format v1" .kittify/charter/` hits only pre-2.0.0 amendment-log rows.
+**Independent test**: `spec-kitty charter context --action implement --json` and `--action review --json` show format v2 / contract 1.2 in Policy Summary, Checklist item 6 and Regression Vigilance; `rg -n "v1\.0|format v1" .kittify/charter/` hits only amendment-log rows (the 2.0.0 row included), so the filtered check in the contract prints nothing.
 **Requirements**: FR-001, FR-002, C-003, SC-003
 
 Included subtasks:
@@ -152,7 +152,7 @@ T017 Update `offline-snippets.source.md` provenance (commit, date, command, `bui
 **Prompt**: [tasks/WP05-offline-mode-checks-v2-headers.md](tasks/WP05-offline-mode-checks-v2-headers.md) · **Profile**: frontend-freddy · **Est. prompt size**: ~300 lines
 
 **Goal**: `e2e/offline-mode.spec.ts` compares the whole visible header (label included) against the v2 text for the 7 buttons and the after-step-8 coupon case, with every message line unchanged (User Story 4, FR-008, FR-013).
-**Independent test**: `pnpm test:e2e --project=offline` passes; with the v1 fixtures restored temporarily, both header tests fail on the missing `Quadrano · ` label.
+**Independent test**: `pnpm exec playwright test e2e/offline-mode.spec.ts --project=offline` passes (the whole offline project also needs WP03, and WP08 runs it); with the v1 fixtures restored temporarily, both header tests fail on the missing `Quadrano · ` label.
 **Requirements**: FR-008, FR-009, FR-013
 
 Included subtasks:
@@ -198,7 +198,7 @@ T026 Full suite green, test count ≥ baseline, prove-fail runs (v1 mirror, v1 s
 
 **Goal**: What a presenter reads matches what they see on stage: v2 headers, a plain `Quadrano` Console filter in place of the regex tip, and a Q&A answer that describes v2 as current (User Story 3).
 **Independent test**: `rg -n "✓ |✗ " README.md` shows only v2 headers (or line 7's unchanged sentence); no regex tip; the exact-text link resolves to `contracts/console-output.md`.
-**Requirements**: FR-010, FR-011, NFR-005
+**Requirements**: FR-010, FR-011, FR-013, NFR-005
 
 Included subtasks:
 
@@ -223,7 +223,7 @@ T030 Point the "exact text" link at `contracts/console-output.md`; NFR-005 sweep
 Included subtasks:
 
 T031 Merged tree: gates, `verify:*`, full e2e, test count vs `d007de3` (WP08)
-T032 FR-009 prove-fail runs on the merged tree (all four breaks), recorded (WP08)
+T032 FR-009 prove-fail runs on the merged tree (three breaks and an unbroken control), recorded (WP08)
 T033 NFR-005 stale-text sweep, every remaining hit accounted for by the occurrence map (WP08)
 T034 Write the new dated section in `docs/release-checks.md`, including the SC-002 entry for the Product Owner (WP08)
 T035 Pull request description text and sign-off table (WP08)
@@ -260,7 +260,7 @@ WP01 ──┬── WP02 ──────────────────
 | FR-010 | WP07 |
 | FR-011 | WP02 (supersede lines), WP07 (README link) |
 | FR-012 | WP02 |
-| FR-013 | WP05 |
+| FR-013 | WP05 (message lines in the offline checks), WP07 (README paraphrases); the `newsletter_signup` line is guarded only by `contracts/console-output.md`, because no committed fixture produces it |
 | NFR-001 | WP08 (every WP runs `pnpm gates` before commit) |
 | NFR-002 | WP06, WP08 |
 | NFR-003 | WP06 (check), WP08 (recorded) |

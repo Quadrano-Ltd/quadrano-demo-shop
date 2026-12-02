@@ -7,6 +7,7 @@ requirement_refs:
 - FR-010
 - FR-011
 - NFR-005
+- FR-013
 planning_base_branch: feat/console-format-v2
 merge_target_branch: feat/console-format-v2
 branch_strategy: Planning artifacts for this mission were generated on feat/console-format-v2. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into feat/console-format-v2 unless the human explicitly redirects the landing branch.
@@ -73,6 +74,7 @@ Make the README describe **Console output format v2 as current behaviour**, so a
 - The Q&A answer describes v2 as current behaviour, not future work, and no longer calls the contract "frozen".
 - The "exact, character-for-character text" link points at `kitty-specs/console-format-v2-01M8ST2B/contracts/console-output.md`.
 - Every paraphrase after a `—` in the scenario table is unchanged (FR-013 applies to the message text; the README's summaries are kept).
+- `git diff --word-diff=plain -- README.md` shows only `{+Quadrano · +}` insertions on the scenario-table, stage-loop and `newsletter_signup` lines (FR-013).
 - Line 7 (`every ✓ or ✗ verdict`) is unchanged; it is still true.
 - `pnpm gates` passes.
 

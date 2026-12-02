@@ -77,7 +77,7 @@ Wrap HTML/XML tags in backticks. Use language identifiers in code blocks.
 On the tree that has all of WP01–WP07, record the evidence only a run can give, in **one new dated section appended** to `docs/release-checks.md`:
 
 - the 4 gates green and unchanged (NFR-001); `verify:*` green;
-- the full e2e suite with 0 failed, 0 skipped, and a test count ≥ `main` at the mission's start (`d007de3`) (NFR-002);
+- the full e2e suite with 0 failed, 0 skipped, and a test count ≥ the mission's spec commit `d007de3` (same code and tests as `main` at `eb53265`) (NFR-002);
 - the view-on/view-off Console equality test passing (NFR-003);
 - FR-009: **every** changed or new assertion shown to fail against v1 output, one record per break (SC-004: 100%);
 - the NFR-005 stale-text sweep, with every remaining hit accounted for;
@@ -92,7 +92,7 @@ On the tree that has all of WP01–WP07, record the evidence only a run can give
 
 ## Context & Constraints
 
-- **Plan IC-06**, **research R-07** (the four breaks and what each must fail), **quickstart §2, §3, §6**.
+- **Plan IC-06**, **research R-07** (the three breaks and what each must fail), **quickstart §2, §3, §6**.
 - **No break is ever committed.** Make each in this WP's worktree, run, record, revert, and check `git status` before the next.
 - **SC-002 cannot be done by an agent**: it needs the Product Owner in desktop Chrome with a v2 snippet (quickstart §4). Write the entry's frame and leave the result for them. Do not mark this WP blocked for it; the Product Owner completes it before merging (C-003: they sign off by approving and merging).
 - **Occurrence map**: `docs/release-checks.md` is a `manual_review` exception, append-only.
@@ -136,7 +136,7 @@ pnpm exec playwright test --list | tail -1
 
 **If anything fails**: stop. Do not fix code in this WP (you own only `docs/release-checks.md`). Report which WP's surface failed and move this WP back with a structured note (QDR-006; three failed attempts → block).
 
-### Subtask T032 – FR-009 prove-fail runs (all four breaks)
+### Subtask T032 – FR-009 prove-fail runs (three breaks and an unbroken control)
 
 **Purpose**: SC-004 — 100% of changed checks fail against v1 output, recorded on the merged tree.
 
@@ -172,7 +172,7 @@ rg -nP "(?<!· )[✓✗⚠] (add_to_cart|purchase|newsletter_signup)" README.md 
 For each hit, record which occurrence-map entry covers it:
 - `do_not_change` history (`docs/spike/**`, the briefing, the three finished missions);
 - `manual_review` append-only/one-line entries (`docs/release-checks.md` earlier sections; the two old contracts);
-- pre-2.0.0 amendment-log rows in `charter.md`;
+- amendment-log rows in `charter.md` (1.0.1 and the new 2.0.0 row);
 - this mission's own artefacts;
 - `e2e/results.spec.ts`'s deliberate v1-shaped rejection-test inputs (WP06 T024).
 
@@ -218,7 +218,7 @@ Any hit not covered is a finding: record it and route it to the owning WP. Do no
    |---|---|---|
    | Gates, verifies, e2e on the merged tree | ✅ / ⚠ with numbers | |
    | FR-009 prove-fail (SC-004) | ✅ n of n changed checks failed against v1 | |
-   | NFR-005 sweep | ✅ all remaining hits are history | |
+   | NFR-005 sweep | ✅ every remaining hit is covered by an occurrence-map entry (list) | |
    | SC-002 Chrome filter | ⏳ pending — Product Owner | |
    | Charter 2.0.0 (C-003) | ⏳ Product Owner approves and merges the pull request | |
 2. Add "Text for the pull request description" in a fenced `markdown` block: a 4–6 line summary of the change (v2 only, no v1 support — C-001), the evidence pointer (this section), and the two Product Owner actions (SC-002 check; approve and merge as the Charter 2.0.0 sign-off). End it with the line `🤖 Generated with [Claude Code](https://claude.com/claude-code)` only if the agent writing it is Claude Code.
