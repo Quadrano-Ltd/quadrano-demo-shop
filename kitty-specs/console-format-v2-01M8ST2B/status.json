@@ -29,6 +29,9 @@
       "last_event_id": "01M8WCWT6WC3D1Y9FF7EVC6Y6H",
       "last_transition_at": "2026-12-02T22:09:41.084132+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review. charter.md -> 2.0.0 (6 current-rule replacements + 2.0.0 amendment-log row); charter.yaml QDR-005 -> contract 1.2 / Console output format v2. pnpm gates exit 0. Agreement grep clean (v1 only in amendment-log rows). Caveat: spec-kitty charter context reads the canonical main checkout (FR-010 worktree-transparency) so it renders v1 until the mission PR merges; the lane charter.md sections are verified v2 directly."
+      ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
       "shell_pid": 24940,
