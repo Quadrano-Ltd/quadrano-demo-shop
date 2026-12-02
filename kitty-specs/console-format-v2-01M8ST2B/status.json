@@ -1,7 +1,7 @@
 {
-  "event_count": 27,
-  "last_event_id": "01M8WE90C0X7H8FC9BSF1KKHBZ",
-  "materialized_at": "2026-12-02T22:33:49.184676+00:00",
+  "event_count": 28,
+  "last_event_id": "01M8WE9S2XHMA86WAM2R2SNPME",
+  "materialized_at": "2026-12-02T22:34:14.493701+00:00",
   "mission_number": "",
   "mission_slug": "console-format-v2-01M8ST2B",
   "mission_type": "",
@@ -12,9 +12,9 @@
     "canceled": 0,
     "claimed": 0,
     "done": 0,
-    "for_review": 2,
+    "for_review": 1,
     "in_progress": 0,
-    "in_review": 2,
+    "in_review": 3,
     "planned": 3
   },
   "work_packages": {
@@ -103,21 +103,21 @@
     "WP04": {
       "actor": "copilot",
       "agent": "copilot",
-      "agent_profile": "implementer-ivan",
+      "agent_profile": "reviewer-renata",
       "agent_profile_version": "1.0",
       "force_count": 0,
       "implementer_of_record": "copilot",
-      "lane": "for_review",
-      "last_event_id": "01M8WE5W0DHA7MDEG0G19AA4GP",
-      "last_transition_at": "2026-12-02T22:32:06.413518+00:00",
+      "lane": "in_review",
+      "last_event_id": "01M8WE9S2XHMA86WAM2R2SNPME",
+      "last_transition_at": "2026-12-02T22:34:14.493701+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
         "Ready for review: regenerated both offline snippet fixtures as Console output format v2 at quadrano-web 809caf0f; rule tables byte-identical; pnpm gates exit 0"
       ],
       "provider": "__resolved_provider_absent__",
-      "role": "implementer",
-      "shell_pid": 14776,
-      "shell_pid_created_at": "1796249856.0635614",
+      "role": "reviewer",
+      "shell_pid": 13236,
+      "shell_pid_created_at": "1796250840.0426028",
       "subtasks": {
         "T013": "done",
         "T014": "done",
