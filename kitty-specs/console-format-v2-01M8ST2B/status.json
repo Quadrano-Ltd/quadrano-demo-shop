@@ -1,7 +1,7 @@
 {
-  "event_count": 8,
-  "last_event_id": "01M8SVXZFZHMD3N3D0ZGKH4JQ7",
-  "materialized_at": "2026-12-01T22:34:44.607663+00:00",
+  "event_count": 10,
+  "last_event_id": "01M8WC4MSDGBS3GSB4QKB8RHJV",
+  "materialized_at": "2026-12-02T21:56:29.024753+00:00",
   "mission_number": "",
   "mission_slug": "console-format-v2-01M8ST2B",
   "mission_type": "",
@@ -13,17 +13,21 @@
     "claimed": 0,
     "done": 0,
     "for_review": 0,
-    "in_progress": 0,
+    "in_progress": 1,
     "in_review": 0,
-    "planned": 8
+    "planned": 7
   },
   "work_packages": {
     "WP01": {
-      "actor": "finalize-tasks",
+      "actor": "copilot",
+      "agent": "copilot",
       "force_count": 0,
-      "lane": "planned",
-      "last_event_id": "01M8SVXMEZX79YB63ERMEXPWGE",
-      "last_transition_at": "2026-12-01T22:34:33.311817+00:00"
+      "implementer_of_record": "copilot",
+      "lane": "in_progress",
+      "last_event_id": "01M8WC4MSDGBS3GSB4QKB8RHJV",
+      "last_transition_at": "2026-12-02T21:56:29.024753+00:00",
+      "shell_pid": 24940,
+      "shell_pid_created_at": "1796248566.522222"
     },
     "WP02": {
       "actor": "finalize-tasks",
