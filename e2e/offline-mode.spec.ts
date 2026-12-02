@@ -8,6 +8,7 @@ import {
   SNIPPET_BEFORE_STEP8,
   specIdOf,
 } from './snippets.ts';
+import { consoleText } from './results-helpers.ts';
 
 /**
  * FR-021 offline mode (contract demo-shop-offline-mode.md).
@@ -18,8 +19,9 @@ import {
  * by navigating to the production server on port 4173.
  *
  * The expected Console groups and lines are the shop's own contract, verbatim
- * (`kitty-specs/demo-shop-01M5QW5Y/contracts/datalayer-pushes.md`), not a copy
- * of the runtime's wording: that is what "same lines as production" means.
+ * (`kitty-specs/console-format-v2-01M8ST2B/contracts/console-output.md`,
+ * Console output format v2), not a copy of the runtime's wording: that is what
+ * "same lines as production" means.
  */
 
 const PRODUCTION_ORIGIN = 'http://127.0.0.1:4173';
@@ -36,21 +38,21 @@ interface ExpectedScenario {
 }
 
 const EXPECTED_SCENARIOS: readonly ExpectedScenario[] = [
-  { button: 'add_to_cart', group: '✓ add_to_cart', details: [] },
-  { button: 'purchase · Correct', group: '✓ purchase', details: [] },
+  { button: 'add_to_cart', group: 'Quadrano · ✓ add_to_cart', details: [] },
+  { button: 'purchase · Correct', group: 'Quadrano · ✓ purchase', details: [] },
   {
     button: 'purchase · 1 · Missing value',
-    group: '✗ purchase · 1 error',
+    group: 'Quadrano · ✗ purchase · 1 error',
     details: ['ecommerce.value is required, but is missing.'],
   },
   {
     button: 'purchase · 2 · Value as text',
-    group: '✗ purchase · 1 error',
+    group: 'Quadrano · ✗ purchase · 1 error',
     details: ['ecommerce.value should be a number, but got "12.99".'],
   },
   {
     button: 'purchase · 3 · Wrong-case key',
-    group: '✗ purchase · 1 error, 1 warning',
+    group: 'Quadrano · ✗ purchase · 1 error, 1 warning',
     details: [
       'ecommerce.transaction_id is required, but is missing.',
       "ecommerce.transactionId isn't in the Event Definition. Did you mean transaction_id?",
@@ -58,14 +60,14 @@ const EXPECTED_SCENARIOS: readonly ExpectedScenario[] = [
   },
   {
     button: 'purchase · 4 · Lower-case currency',
-    group: '✗ purchase · 1 error',
+    group: 'Quadrano · ✗ purchase · 1 error',
     details: [
       'ecommerce.currency should be one of "GBP", "EUR", "USD", but got "gbp".',
     ],
   },
   {
     button: 'purchase · Spare · Bad transaction ID',
-    group: '✗ purchase · 1 error',
+    group: 'Quadrano · ✗ purchase · 1 error',
     details: [
       'ecommerce.transaction_id should match the pattern ^T-[0-9]{6}$, but got "12345".',
     ],
@@ -114,26 +116,14 @@ async function captureConsole(
 }
 
 /**
- * The visible group line (`marker + ' ' + header`). Playwright's `text()` does
- * not substitute `%c` style specifiers, so the header is read from the group's
- * last argument and the marker from the format string.
+ * The visible group line, rendered by the Console's own rule (each `%c`
+ * dropped with its argument, each `%s` filled). Playwright's `text()` does
+ * not substitute `%c`, so the line is rendered from the captured arguments.
  */
 function groups(records: ConsoleRecord[]): string[] {
-  const lines: string[] = [];
-  for (const record of records) {
-    if (record.type !== 'startGroupCollapsed') continue;
-    // `console.groupCollapsed('%c' + marker + '%c %s', style, '', header)`:
-    // the format string is the first argument and the header the last.
-    const format = record.args[0] ?? '';
-    const header = record.args[3];
-    const marker = /^%c([✓✗⚠])/.exec(format)?.[1];
-    if (marker === undefined || header === undefined) {
-      lines.push(record.text);
-      continue;
-    }
-    lines.push(marker + ' ' + header);
-  }
-  return lines;
+  return records
+    .filter((record) => record.type === 'startGroupCollapsed')
+    .map((record) => (record.args.length > 0 ? consoleText(record.args) : record.text));
 }
 
 function detailLines(records: ConsoleRecord[]): string[] {
@@ -246,7 +236,7 @@ test('after-step-8 snippet: purchase · Correct logs the coupon line only', asyn
     await page.getByRole('button', { name: 'purchase · Correct' }).click();
   });
 
-  expect(groups(records)).toEqual(['✗ purchase · 1 error']);
+  expect(groups(records)).toEqual(['Quadrano · ✗ purchase · 1 error']);
   expect(detailLines(records)).toEqual([
     'ecommerce.coupon is required, but is missing.',
   ]);
