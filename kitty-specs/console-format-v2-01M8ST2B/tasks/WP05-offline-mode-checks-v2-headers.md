@@ -11,6 +11,9 @@ requirement_refs:
 planning_base_branch: feat/console-format-v2
 merge_target_branch: feat/console-format-v2
 branch_strategy: Planning artifacts for this mission were generated on feat/console-format-v2. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into feat/console-format-v2 unless the human explicitly redirects the landing branch.
+base_branch: kitty/mission-console-format-v2-01M8ST2B
+base_commit: 339d56d0dcd0ce7b6edc90b8fff9059094bbf2c1
+created_at: '2026-12-02T22:38:31.512069+00:00'
 subtasks:
 - T018
 - T019
