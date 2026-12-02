@@ -126,7 +126,8 @@
       "last_transition_at": "2026-12-02T22:37:31.071624+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "Ready for review: regenerated both offline snippet fixtures as Console output format v2 at quadrano-web 809caf0f; rule tables byte-identical; pnpm gates exit 0"
+        "Ready for review: regenerated both offline snippet fixtures as Console output format v2 at quadrano-web 809caf0f; rule tables byte-identical; pnpm gates exit 0",
+        "Review passed: both fixtures contain Console format v2 and not v1; rule tables byte-identical to v1 (before 559B, after 580B); specIdOf() returns abcd2345efgh for both; provenance updated with full SHA 809caf0f, date, command, builtAt; no generator committed in either repo and no temp quadrano-web worktree left; pnpm gates green (lint/build/no-secrets/provenance all pass)"
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
