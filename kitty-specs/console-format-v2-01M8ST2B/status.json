@@ -62,7 +62,8 @@
       "last_transition_at": "2026-12-02T22:36:29.371454+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "Ready for review"
+        "Ready for review",
+        "Review passed: exactly two files changed (datalayer-pushes.md, console-capture.md), each +1/0 with one verbatim Superseded-by line under its title; no other file or v1 history touched (FR-012); target contract paths resolve."
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
