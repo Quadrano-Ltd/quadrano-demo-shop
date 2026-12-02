@@ -77,12 +77,12 @@ directives:
   - id: QDR-005
     title: "Published-artefact contract"
     description: >-
-      The shop depends only on the frozen published-artefact contract (v1.0),
-      not on how quadrano.com is built. Changing the contract is a major
-      amendment with Product Owner sign-off. The shop's event Attribute names
-      must match the Event Definitions created in Quadrano Local; treat the
-      contract as the shape of truth until exact Attribute names are confirmed
-      at the W2 freeze.
+      The shop depends only on the published-artefact contract, version 1.2
+      (Console output format v2), not on how quadrano.com is built. Changing
+      the contract is a major amendment with Product Owner sign-off. The shop's
+      event Attribute names must match the Event Definitions created in
+      Quadrano Local; treat the contract as the shape of truth until exact
+      Attribute names are confirmed at the W2 freeze.
     severity: error
   - id: QDR-006
     title: "Escalation"
