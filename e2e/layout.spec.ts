@@ -161,7 +161,7 @@ test('very long text wraps and neither page nor panel overflows', async ({
   await openWithResults(page);
   await page.evaluate((marker) => {
     const text = marker.repeat(400);
-    console.groupCollapsed('%c?%c %s', '', '', text);
+    console.groupCollapsed('%cQuadrano%c · %c?%c %s', '', '', '', '', text);
     console.log(text);
     console.log('Pushed:', { line: text });
     console.groupEnd();
@@ -171,7 +171,7 @@ test('very long text wraps and neither page nor panel overflows', async ({
   const header = await page.locator('summary.results__header').nth(0).textContent();
   const line = await page.locator('p.results__line').nth(0).textContent();
   const pushed = await page.locator('pre.results__pushed').nth(0).textContent();
-  expect(header).toBe(`? ${'?'.repeat(400)}`);
+  expect(header).toBe(`Quadrano · ? ${'?'.repeat(400)}`);
   expect(line).toHaveLength(400);
   expect(pushed).toContain('?'.repeat(400));
 

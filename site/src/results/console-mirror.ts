@@ -1,5 +1,7 @@
 /**
  * Results view capture (FR-003, FR-005, FR-007, FR-008, FR-011).
+ * Recognises Console output format v2 only (console-format-v2-01M8ST2B,
+ * contracts/results-recognition.md).
  *
  * Self-contained and ES5-safe: the quadrano-gtm Vite plugin inlines this
  * file first in <head>, before the offline boot step and the GTM loader.
@@ -52,10 +54,12 @@
     root.setAttribute('data-results-storage', 'unavailable');
   }
 
-  // Product and format names; none is a verdict (FR-014).
+  // Product and format names; none is a verdict (demo-shop FR-017).
+  // Shapes: kitty-specs/console-format-v2-01M8ST2B/contracts/results-recognition.md
   var BRAND = '%cQuadrano%c · ';
-  var BANNER_MARK = 'Console format v1';
-  var GROUP_SHAPE = /^%c[\s\S]%c %s$/;
+  var BANNER_MARK = ' · Console format v2 · ';
+  var ANY_BANNER = ' · Console format ';
+  var GROUP_SHAPE = /^%cQuadrano%c · %c[\s\S]%c %s$/;
 
   var allEntries: MirrorEntry[] = [];
   var open: MirrorResultGroup | null = null;
@@ -135,6 +139,10 @@
       }
       return;
     }
+    if (first.indexOf(ANY_BANNER) !== -1) {
+      // A banner in another format: no row, not loaded (C-001, FR-005).
+      return;
+    }
     if (open === null) {
       addEntry({ kind: 'line', text: textOf(args) });
     }
@@ -146,7 +154,7 @@
       return;
     }
     var first: unknown = args[0];
-    if (args.length === 4 && typeof first === 'string' && GROUP_SHAPE.test(first)) {
+    if (args.length === 6 && typeof first === 'string' && GROUP_SHAPE.test(first)) {
       open = { kind: 'group', header: textOf(args), lines: [], pushed: null };
     }
   }
