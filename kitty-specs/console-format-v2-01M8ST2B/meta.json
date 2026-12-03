@@ -6,7 +6,7 @@
   "friendly_name": "Console output format v2",
   "mid8": "01M8ST2B",
   "mission_id": "01M8ST2B3VPTT0SWCW2QM4F85G",
-  "mission_number": null,
+  "mission_number": 3,
   "mission_slug": "console-format-v2-01M8ST2B",
   "mission_type": "software-dev",
   "pr_bound": true,
