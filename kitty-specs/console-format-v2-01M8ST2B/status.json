@@ -262,7 +262,8 @@
       "last_transition_at": "2026-12-03T06:38:18.350569+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "Ready for review"
+        "Ready for review",
+        "Review passed: append-only docs/release-checks.md (156+/0-), gates 4/4 green, e2e re-run 287 passed/0 failed/0 skipped >= baseline 283, FR-009 a/b/c+control recorded, NFR-005 accounted, SC-002 pending, scope clean"
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
