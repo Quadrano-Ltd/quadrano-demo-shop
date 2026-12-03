@@ -5,14 +5,14 @@ mission_number: 3
 friendly_name: Console output format v2
 mission_type: software-dev
 target_branch: feat/console-format-v2
-created_at: '2026-12-03T06:51:01.480892+00:00'
+created_at: '2026-12-03T12:00:49.464349+00:00'
 created_by:
-  kind: runtime
-  id: spec-kitty-generator
-  display: Spec Kitty Generator
+  kind: human
+  id: cli
+  display: spec-kitty retrospect
 provenance:
-  kind: runtime_post_completion
-  invoked_at: '2026-12-03T06:51:01.480892+00:00'
+  kind: explicit_create
+  invoked_at: '2026-12-03T12:00:49.464349+00:00'
   policy_resolved_from:
     enabled: <default>
     timing: <default>
@@ -29,6 +29,7 @@ provenance:
     permissions.apply_structural_changes: <default>
     precedence: <default>
     generator: <default>
+  command: spec-kitty retrospect create
 policy_source:
   enabled: <default>
   timing: <default>
@@ -94,7 +95,77 @@ helped:
   summary: WP08 completed without rejection cycles
   evidence_refs:
   - e-013
-not_helpful: []
+not_helpful:
+- id: n-001
+  category: process
+  summary: meta.json baseline_merge_commit was written at acceptance time, after mission work had landed
+  evidence_refs:
+  - e-001
+  - e-015
+  details: >-
+    baseline_merge_commit was set to 1b689f2 ("Finalize acceptance artifacts", 2026-12-03 06:45). WP02 ran in
+    direct_repo mode and committed 6ac89ce straight onto the target branch at 2026-12-02 22:22, so it was already
+    behind the "baseline". git diff baseline..HEAD showed 11 files instead of 13 and hid both FR-011
+    "Superseded by" lines. Any baseline-scoped check (the bulk-edit diff-compliance check, a post-merge audit) would
+    have under-reported. It was corrected by hand to eb53265 (the merge-base with main). Spec-kitty bug: the baseline
+    should be captured at mission creation, not at acceptance.
+- id: n-002
+  category: process
+  summary: Issue-matrix scaffolding missed the cross-repo parent issue, and issue-verdict cannot record one
+  evidence_refs:
+  - e-015
+  - e-016
+  details: >-
+    spec.md names the parent as Quadrano-Ltd/quadrano-web#69, but the scaffolded matrix held only "#77" (quadrano-web's
+    release PR, correctly not-applicable). The owner/repo#N form was not detected. `spec-kitty agent issue-verdict` has
+    no --repo option. Given --issue "Quadrano-Ltd/quadrano-web#69", it wrote the key "#Quadrano-Ltd/quadrano-web#69",
+    which was normalised by hand to "#69" with repo set. Spec-kitty bugs: the reference detector and issue-verdict
+    should both support owner/repo#N.
+- id: n-003
+  category: review_loop
+  summary: FR-009 prove-fail evidence was recorded per test, not per assertion
+  evidence_refs:
+  - e-015
+  - e-017
+  details: >-
+    The look-alike test ("a group that imitates the v2 text but not the call shape adds no row") was counted as
+    failing under breaks a and b. In both runs it failed earlier, at waitForBanner, and never reached its own
+    rowCount === 0 assertion. That assertion can fail (drop args.length === 6 and the 5-argument look-alike becomes a
+    row), but nothing showed it failing. For future missions: a negative assertion needs a mutation that targets it
+    directly, and the evidence should name the failing assertion, not only the test.
+- id: n-004
+  category: review_loop
+  summary: Thin independent review trail
+  evidence_refs:
+  - e-013
+  - e-015
+  details: >-
+    All 8 WPs were implemented and reviewed by the same tool (copilot) under different profiles, with 0 rejections.
+    Each review-cycle-1.md body is only "Approved by copilot: approval:WPxx"; the substantive review notes exist only
+    as status-event annotations. The acceptance-matrix.json criteria are still scaffold text ("TODO: replace with a
+    real acceptance criterion"). There was no self-approval or forced transition. The post-merge mission review was
+    the first independent pass, and it found RISK-1 and the Gate 4 gap that per-WP review did not.
+- id: n-005
+  category: process
+  summary: The automatic retrospective ran before the mission review, and the generator cannot take its findings
+  evidence_refs:
+  - e-015
+  details: >-
+    The runtime wrote this record at merge (06:51), before the post-merge review, with 0 gaps and 0 proposals.
+    `retrospect create --update` re-runs the generator, which does not read mission-review.md, so the review's
+    findings had to be added by hand. Its auto-commit also targets the mission's target branch and was refused from
+    main after the mission's PR had merged. For future missions: run the mission review before the retrospective,
+    or treat the auto record as a stub.
+- id: n-006
+  category: process
+  summary: The mission-review skill's issue-matrix verdict list is out of date and caused a false gate failure
+  evidence_refs:
+  - e-015
+  details: >-
+    The spec-kitty-mission-review skill's Gate 4 accepts only fixed, verified-already-fixed, deferred-with-followup and
+    in-mission. spec-kitty 4.0.0rc7 also accepts not-applicable as a terminal verdict for PR or commit references. The
+    review first failed "#77" on that basis, and the error was corrected in mission-review.md. Skill update needed:
+    add not-applicable.
 gaps: []
 proposals: []
 evidence_refs:
@@ -140,5 +211,32 @@ evidence_refs:
 - id: e-014
   kind: file
   path: kitty-specs/console-format-v2-01M8ST2B/analysis-report.md
+- id: e-015
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/mission-review.md
+- id: e-016
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/issue-matrix.json
+- id: e-017
+  kind: file
+  path: docs/release-checks.md
 generator_version: '1.0'
-provenance_history: []
+provenance_history:
+- kind: runtime_post_completion
+  invoked_at: '2026-12-03T06:51:01.480892+00:00'
+  policy_resolved_from:
+    enabled: <default>
+    timing: <default>
+    failure_policy: <default>
+    write_record: <default>
+    generate_proposals: <default>
+    apply_proposals: <default>
+    permissions.write_record: <default>
+    permissions.inspect_mission_artifacts: <default>
+    permissions.propose_glossary_changes: <default>
+    permissions.propose_drg_changes: <default>
+    permissions.propose_doctrine_changes: <default>
+    permissions.apply_low_risk_changes: <default>
+    permissions.apply_structural_changes: <default>
+    precedence: <default>
+    generator: <default>
