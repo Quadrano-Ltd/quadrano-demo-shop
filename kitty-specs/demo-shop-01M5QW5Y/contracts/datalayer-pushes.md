@@ -1,4 +1,5 @@
 # Contract: Data layer pushes
+> Superseded by `kitty-specs/console-format-v2-01M8ST2B/contracts/console-output.md` for every expected Console group and line (Console output format v2, published-artefact contract 1.2); the push shapes, sequence and invariants below still govern.
 
 Provisional until the W2 freeze (Tue 27 Oct 2026, FR-024). Attribute names and the `transaction_id` pattern are reconciled with the confirmed Event Definitions at that point. This file and `site/src/datalayer/*` change together.
 

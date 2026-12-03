@@ -11,6 +11,9 @@ requirement_refs:
 planning_base_branch: feat/console-format-v2
 merge_target_branch: feat/console-format-v2
 branch_strategy: Planning artifacts for this mission were generated on feat/console-format-v2. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into feat/console-format-v2 unless the human explicitly redirects the landing branch.
+base_branch: kitty/mission-console-format-v2-01M8ST2B
+base_commit: 339d56d0dcd0ce7b6edc90b8fff9059094bbf2c1
+created_at: '2026-12-02T22:38:31.512069+00:00'
 subtasks:
 - T018
 - T019
@@ -73,7 +76,7 @@ Make `e2e/offline-mode.spec.ts` test what the v2 runtime now writes: the **whole
 - `EXPECTED_SCENARIOS[*].group` and the coupon test's expectation are the v2 headers from [`contracts/console-output.md`](../contracts/console-output.md), typed verbatim.
 - Every `details` array is byte-for-byte unchanged.
 - The header comment points at this mission's `console-output.md` (and still at demo-shop `datalayer-pushes.md` for push shapes, if it mentions shapes).
-- `pnpm test:e2e --project=offline` passes with 0 failed and 0 skipped (the `results-offline.spec.ts` tests in that project need WP03 too; see Context).
+- `pnpm exec playwright test e2e/offline-mode.spec.ts --project=offline` passes with 0 failed and 0 skipped (the whole offline project also needs WP03, and WP08 runs it; see Context).
 - With the v1 fixtures restored temporarily, both header tests fail on the missing `Quadrano · ` label; the evidence is in the Activity Log; the break is reverted and never committed.
 
 ## Context & Constraints

@@ -55,6 +55,9 @@ exceptions:
   - path: "kitty-specs/console-format-v2-01M8ST2B/**"
     action: manual_review
     reason: "This mission's own artefacts"
+  - path: "e2e/results.spec.ts"
+    action: manual_review
+    reason: "FR-005/FR-009: v2 changes as for code_symbols, plus the new v1-rejection tests (WP06 T024), which deliberately write a v1-shaped group ('%c' + marker + '%c %s', 4 arguments) and a 'Console format v1' banner to prove they add nothing. Those calls are test input, not current-behaviour text; every other v1 occurrence in the file must change"
 
   # --- dated history: never edited (FR-012) ----------------------------------
   - path: "docs/spike/**"

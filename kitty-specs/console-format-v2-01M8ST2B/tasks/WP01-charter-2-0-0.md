@@ -10,6 +10,9 @@ requirement_refs:
 planning_base_branch: feat/console-format-v2
 merge_target_branch: feat/console-format-v2
 branch_strategy: Planning artifacts for this mission were generated on feat/console-format-v2. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into feat/console-format-v2 unless the human explicitly redirects the landing branch.
+base_branch: kitty/mission-console-format-v2-01M8ST2B
+base_commit: 84cd09b231879fd0fbe6437a0befb5bcdfb26b53
+created_at: '2026-12-02T21:56:28.389827+00:00'
 subtasks:
 - T001
 - T002
@@ -79,7 +82,7 @@ The exact wording was proposed by the Architect in [`contracts/charter-amendment
 - The amendment-log rows 1.0.0 to 1.2.0 are byte-for-byte unchanged (they are history, FR-012).
 - The headings *Policy Summary*, *Terminology Canon*, *Code Review Checklist* and *Regression Vigilance* are unchanged.
 - `charter.yaml` QDR-005 names contract 1.2 (Console output format v2), and nothing else in the yaml changes.
-- `rg -n "v1\.0|format v1" .kittify/charter/` returns hits only inside amendment-log rows dated before 2.0.0 (SC-003).
+- `rg -n "v1\.0|format v1" .kittify/charter/ | rg -v ':\| [0-9]+\.[0-9]+\.[0-9]+ \| 20[0-9]{2}-'` prints nothing: every remaining v1 mention is in an amendment-log row, including the 2.0.0 row's "instead of contract v1.0 (format v1)" (SC-003).
 - `pnpm gates` passes.
 
 ## Context & Constraints
@@ -173,9 +176,9 @@ spec-kitty agent action implement WP01 --agent <name> --mission console-format-v
 **Steps**:
 1. Agreement grep (the contract's "Agreement check"):
    ```bash
-   rg -n "v1\.0|format v1" .kittify/charter/
+   rg -n "v1\.0|format v1" .kittify/charter/ | rg -v ':\| [0-9]+\.[0-9]+\.[0-9]+ \| 20[0-9]{2}-'
    ```
-   Every hit must be inside an amendment-log row dated before 2.0.0. Paste the output into the Activity Log.
+   Expect no output. Also paste the unfiltered `rg -n "v1\.0|format v1" .kittify/charter/` output into the Activity Log, so the reviewer can see the log-row hits (1.0.1 and 2.0.0).
 2. Both files name contract 1.2 for QDR-005:
    ```bash
    rg -n "1\.2" .kittify/charter/charter.md .kittify/charter/charter.yaml

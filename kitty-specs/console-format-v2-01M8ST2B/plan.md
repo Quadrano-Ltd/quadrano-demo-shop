@@ -80,7 +80,7 @@ flowchart LR
 - The amendment follows QDR-007 (C-003).
 
 **Scale/Scope**:
-- Changed in place: 1 source file, 4 e2e files (`offline-mode.spec.ts`, `results.spec.ts`, `layout.spec.ts`, plus comment-only edits to `results-offline.spec.ts`, `results-setting.spec.ts` and `vite.config.ts`), and 3 fixture files (2 rebuilt snippets and the provenance record).
+- Changed in place: 1 source file; 3 e2e files with assertion changes (`offline-mode.spec.ts`, `results.spec.ts`, `layout.spec.ts`) and 2 with comment-only edits (`results-offline.spec.ts`, `results-setting.spec.ts`); `vite.config.ts` only if a comment describes recognised shapes (none does at planning time); and 3 fixture files (2 rebuilt snippets and the provenance record).
 - Documents: 2 charter files, README, `docs/release-checks.md` (a new section only), and one line added to each of 2 old contracts.
 - Mission documents: 3 new contracts and 1 occurrence map.
 - Tests: about 5 new e2e tests, with 0 removed.
@@ -147,7 +147,7 @@ e2e/
 ├── layout.spec.ts                             # CHANGED: v2 stand-in and its expected header
 ├── results-offline.spec.ts, results-setting.spec.ts   # CHANGED: contract pointers in comments only
 └── results-helpers.ts, snippets.ts            # unchanged (text is derived from captured arguments)
-vite.config.ts                                 # CHANGED: comment pointers only; build checks unchanged
+vite.config.ts                                 # EXPECTED UNCHANGED: its pointers to console-capture.md stay current; edit only a comment that describes shapes
 README.md                                      # CHANGED: v2 headers, plain Quadrano filter, Q&A, contract link
 docs/release-checks.md                         # CHANGED: one new dated section (FR-009 evidence, SC-002); history untouched
 kitty-specs/demo-shop-01M5QW5Y/contracts/datalayer-pushes.md              # +1 "Superseded by …" line
@@ -204,7 +204,7 @@ No Charter Check violations to justify.
 
 - **Purpose**: Turn the runtime's v2 calls into rows and the "loaded" state, and turn everything else (v1 output, other scripts, look-alikes) into nothing.
 - **Relevant requirements**: FR-003, FR-004, FR-005, FR-006, C-001, C-005, NFR-003, NFR-004
-- **Affected surfaces**: `site/src/results/console-mirror.ts`, plus comment pointers in `vite.config.ts`
+- **Affected surfaces**: `site/src/results/console-mirror.ts`, and `vite.config.ts` only if a comment describes recognised shapes
 - **Sequencing/depends-on**: IC-01
 - **Risks**:
   - The script must stay ES5-safe and self-contained (the build check is unchanged).
@@ -260,4 +260,4 @@ No Charter Check violations to justify.
 - **Risks**:
   - SC-002 needs the Product Owner in desktop Chrome with a v2 snippet, so an agent cannot complete it.
   - The NFR-005 sweep must account for every remaining v1 hit by an occurrence-map "keep" entry.
-  - The test count is compared with `main` at the mission's start (`d007de3`).
+  - The test count is compared with the mission's spec commit `d007de3` (same code and tests as `main` at `eb53265`).

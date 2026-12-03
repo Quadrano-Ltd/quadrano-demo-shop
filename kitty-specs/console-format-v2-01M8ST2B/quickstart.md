@@ -50,7 +50,7 @@ pnpm test:e2e                                # all projects: chromium, container
 pnpm test:e2e --project=offline              # offline-mode + results-offline only
 ```
 
-NFR-002: the run must end with 0 failed and 0 skipped, and the total must be at least the count on `main` at `d007de3`:
+NFR-002: the run must end with 0 failed and 0 skipped, and the total must be at least the count at the mission's spec commit `d007de3` (same code and tests as `main` at `eb53265`):
 
 ```bash
 BASE="$(mktemp -d)/shop-d007de3"
@@ -108,4 +108,9 @@ rg -n "'%c[^Q]?%c %s'|\"%c[^Q]?%c %s\"" e2e site
 rg -nP "(?<!· )[✓✗⚠] (add_to_cart|purchase|newsletter_signup)" README.md e2e site .kittify/charter
 ```
 
-Every remaining hit must be under a `do_not_change` or append-only `manual_review` exception in [occurrence_map.yaml](occurrence_map.yaml) (history), or in a pre-2.0.0 amendment-log row.
+Every remaining hit must be covered by one of these [occurrence_map.yaml](occurrence_map.yaml) entries:
+- `do_not_change` history (`docs/spike/**`, the briefing, the three finished missions);
+- `manual_review` append-only/one-line entries (`docs/release-checks.md` earlier sections; the two old contracts);
+- amendment-log rows in `charter.md` (1.0.1 and the new 2.0.0 row);
+- this mission's own artefacts;
+- `e2e/results.spec.ts`'s deliberate v1-shaped rejection-test inputs (WP06 T024).
