@@ -46,19 +46,19 @@ The six checkout links:
 
 Product → **Add to basket** → Checkout → **Place order** → thank-you → **Order again** → pick a scenario → **Place order** → repeat.
 
-- **Add to basket** pushes `add_to_cart`; the Console shows `✓ add_to_cart`.
+- **Add to basket** pushes `add_to_cart`; the Console shows `Quadrano · ✓ add_to_cart`.
 - **Place order** pushes `purchase` on the thank-you page load, once per order. The Console group depends on the scenario:
 
 | Scenario | Expected Console group (summary) |
 |---|---|
-| Correct | `✓ purchase` |
-| 1 · Missing value | `✗ purchase · 1 error` — value is required but missing |
-| 2 · Value as text | `✗ purchase · 1 error` — value should be a number, got `"12.99"` |
-| 3 · Wrong-case key | `✗ purchase · 1 error, 1 warning` — missing `transaction_id`, `transactionId` not in the Event Definition |
-| 4 · Lower-case currency | `✗ purchase · 1 error` — currency should be GBP, EUR or USD |
-| Spare · Bad transaction ID | `✗ purchase · 1 error` — transaction_id should match the pattern |
+| Correct | `Quadrano · ✓ purchase` |
+| 1 · Missing value | `Quadrano · ✗ purchase · 1 error` — value is required but missing |
+| 2 · Value as text | `Quadrano · ✗ purchase · 1 error` — value should be a number, got `"12.99"` |
+| 3 · Wrong-case key | `Quadrano · ✗ purchase · 1 error, 1 warning` — missing `transaction_id`, `transactionId` not in the Event Definition |
+| 4 · Lower-case currency | `Quadrano · ✗ purchase · 1 error` — currency should be GBP, EUR or USD |
+| Spare · Bad transaction ID | `Quadrano · ✗ purchase · 1 error` — transaction_id should match the pattern |
 
-The exact, character-for-character text is in [`kitty-specs/demo-shop-01M5QW5Y/contracts/datalayer-pushes.md`](kitty-specs/demo-shop-01M5QW5Y/contracts/datalayer-pushes.md) — compare against that.
+The exact, character-for-character text is in [`kitty-specs/console-format-v2-01M8ST2B/contracts/console-output.md`](kitty-specs/console-format-v2-01M8ST2B/contracts/console-output.md) — compare against that.
 
 ## Custom event: `newsletter_signup` (built on stage)
 
@@ -78,7 +78,7 @@ Where it is pushed (one push each, no `{ ecommerce: null }` before it):
 - **Footer sign-up form**, on every page: **Sign up** pushes the correct event. `marketing_opt_in` is the opt-in box's state (unticked by default). The email address is never pushed.
 - **Demo menu → Event playground:** `newsletter_signup · Correct` (opt-in `true`) and `newsletter_signup · Opt-in as text` (`marketing_opt_in: "true"`, the one difference).
 
-Suggested beat: push it **before** the Event Definition exists (the runtime, at log level "all", logs `Quadrano · No Event Definition for "newsletter_signup".`) → build the Event Definition → reload with the new Version → push again for `✓ newsletter_signup` → press **Opt-in as text** for `✗ newsletter_signup · 1 error`. Rehearse how the new Version reaches the page (reload vs. GTM publish) before the talk.
+Suggested beat: push it **before** the Event Definition exists (the runtime, at log level "all", logs `Quadrano · No Event Definition for "newsletter_signup".`) → build the Event Definition → reload with the new Version → push again for `Quadrano · ✓ newsletter_signup` → press **Opt-in as text** for `Quadrano · ✗ newsletter_signup · 1 error`. Rehearse how the new Version reaches the page (reload vs. GTM publish) before the talk.
 
 ## Before going on stage
 
@@ -86,15 +86,9 @@ Chrome, with DevTools Console open and **"Preserve log" off**, Tag Assistant con
 
 ### Finding Quadrano's output in a busy Console
 
-In Console format v1, the banner, info lines and warnings start with `Quadrano ·`, but the push groups (`✓ purchase`, `✗ purchase · 1 error`) do not. A plain `Quadrano` filter therefore hides the results. Paste this regex into the Console filter box instead:
+In Console output format v2, every line Quadrano writes starts with `Quadrano ·`: the banner, every push group, info lines and warnings. Type `Quadrano` into the Console filter box. It keeps the banner and every push group, and hides the rest of the page's output.
 
-```
-/^[✓✗⚠] |^Quadrano/
-```
-
-It keeps the banner and every push group, and hides the rest of the page's output. Confirmed in Chrome on 2026-11-16.
-
-**If someone in the audience asks why the groups can't be filtered by name**, the answer is: "Today, this regex finds everything. Console format v2 puts a `Quadrano ·` prefix on every line, so a plain-text filter will work." Format v2 is planned after the talk. It is a change to the frozen published-artefact contract, so it isn't on this demo.
+**If someone in the audience asks how to find Quadrano's output**, the answer is: "Type `Quadrano` into the Console filter. Every line Quadrano writes, including each push result, starts with `Quadrano ·`."
 
 ## Attendees on phones (Results view)
 
