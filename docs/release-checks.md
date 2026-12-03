@@ -715,7 +715,16 @@ other output is hidden.
 
 | Date | Chrome version | Container path | Banner + 7 groups visible, other output hidden? | PO initials |
 |---|---|---|---|---|
-| pending | | | | |
+| 2026-12-03 | 158.0.8127.88 | Shop's own GTM container (`demo.quadrano.com`) | ✅ Yes. The banner (`Console format v2`) and every push result were visible under the `Quadrano` filter. The injected noise (`console.log`, a `console.groupCollapsed` group with a line inside, `console.info`) was hidden. Expanded groups kept their in-group lines visible (error lines and `Pushed:`). | BL |
+
+Observed alongside, and outside SC-002's criterion: the container's snippet is for
+Specification `wz4fzzw5cv4j` (`Version local`), not the talk's `abcd2345efgh`.
+`add_to_cart` logged `Quadrano · No Event Definition for "add_to_cart".`, and all
+six `purchase` presses, Correct included, logged
+`Quadrano · ✗ purchase · 3 errors, 1 warning`: `currency`, `transaction_id` and
+`value` required, and `ecommerce` not in the Event Definition. The headers
+therefore differ from `contracts/console-output.md`. The cause is the
+Specification installed in the GTM container, not the shop's code.
 
 ### Sign-off
 
@@ -724,7 +733,7 @@ other output is hidden.
 | Gates, verifies, e2e on the merged tree | ✅ gates all 4 passed; verify:scenarios 8/8, verify:container 12/12, verify:offline clean, verify:results 13/13; e2e 287 passed (0 failed, 0 skipped) ≥ baseline 283 | |
 | FR-009 prove-fail (SC-004) | ✅ 26/26, 30/30 and 6/6 changed checks failed against v1; control 287 passed | |
 | NFR-005 sweep | ✅ every remaining hit is covered by an occurrence-map entry (list above) | |
-| SC-002 Chrome filter | ⏳ pending — Product Owner | |
+| SC-002 Chrome filter | ✅ 2026-12-03, Chrome 158.0.8127.88, shop's container: banner and all push results visible, other output hidden (Specification mismatch noted above) | BL |
 | Charter 2.0.0 (C-003) | ⏳ Product Owner approves and merges the pull request | |
 
 #### Text for the pull request description
