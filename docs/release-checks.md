@@ -586,3 +586,159 @@ Evidence: docs/release-checks.md, section "on-page-results-mirror-01M78JHF — g
 | T035 — production deploy verified | ⏳ set-up done; awaiting first push and domain | |
 | T036 — offline local fallback | ✅ verified | |
 | T037 — NFR-001 / NFR-004 / NFR-005 / FR-017 | ✅ verified | |
+
+
+---
+
+## console-format-v2-01M8ST2B — Console output format v2 (WP08)
+
+Checked on 2026-12-03 against `8b35c9b` (all of WP01–WP07). Quadrano runtime:
+quadrano-web `809caf0f`, published-artefact contract 1.2. This section records
+only what a run can give: the gates, the verifies, the full e2e suite and its
+count against the mission's spec commit `d007de3`, the three FR-009 prove-fail
+breaks, and the NFR-005 stale-text sweep. SC-002 is left pending for the
+Product Owner.
+
+Environment: Windows 11 (NT 10.0.26300), Node v24.15.0, pnpm 10.34.7
+(pinned by `packageManager`), clean worktree at `8b35c9b`.
+
+### Gates, verifies and e2e (NFR-001, NFR-002, NFR-003)
+
+| Check | Command | Result |
+|---|---|---|
+| Dependencies | `pnpm install --frozen-lockfile` | exit 0; 115 packages, no new dependency |
+| Gates | `pnpm gates` | `[1/4] lint` … `[4/4] provenance`; `no-secrets: 0 findings`, `provenance: 0 findings`, `gates: all 4 passed` (exit 0) |
+| Gate scripts unchanged | `git diff d007de3 --stat -- scripts/ package.json` | empty (NFR-001) |
+| Scenario invariants | `pnpm verify:scenarios` | 8/8 `ok` |
+| Container invariants | `pnpm verify:container` | 12/12 `ok` |
+| Offline check | `pnpm verify:offline` | `verify:offline: dist/ holds no offline-mode marker or storage key` |
+| Results lint proof | `pnpm verify:results` | 13/13 `ok` |
+| E2E | `pnpm test:e2e` | exit 0; **287 passed, 0 failed, 0 skipped** (1.2 m) |
+| NFR-002 count | `pnpm exec playwright test --list` | lane-g `287 tests in 12 files` ≥ baseline `d007de3` `283 tests in 12 files` |
+
+The NFR-003 test — `e2e/results.spec.ts` "the Console records for the 7
+presses are equal with the view on and off" — passed as part of the 287.
+
+C-002 scope: `git diff d007de3` touches nothing in `quadrano-gtm-template` or
+`quadrano-web`, no data layer push, scenario or Event Definition, no
+`site/src/container/**`, and not the FR-017 lint rule or its exception (the
+only pre-mission contract edits are the two one-line "Superseded by …"
+additions of FR-011).
+
+### FR-009 — each changed check fails against v1 (SC-004)
+
+Each break was made in this worktree, run, recorded, then reverted; `git status
+--short` was clean before the next break and after the last. No break is
+committed.
+
+| Break | Command | Failed / expected |
+|---|---|---|
+| a · v1 fixtures | `git restore --source=d007de3 --worktree -- e2e/fixtures/offline-snippet-{before,after}-step8.txt`, then `pnpm test:e2e --project=offline` **and** `pnpm exec playwright test e2e/results.spec.ts e2e/layout.spec.ts --project=chromium` | **26 / 26** (6 offline + 20 chromium) |
+| b · v1 capture script | `git restore --source=d007de3 --worktree -- site/src/results/console-mirror.ts`, then `pnpm exec playwright test e2e/results.spec.ts e2e/layout.spec.ts e2e/results-offline.spec.ts --project=chromium --project=offline` | **30 / 30** |
+| c · v1-shaped stand-ins | rewrite the 6 `'%cQuadrano%c · %c?%c %s', '', '', '', '',` stand-ins (5 in `results.spec.ts`, 1 in `layout.spec.ts`) to the 4-argument `'%c?%c %s', '', '',` shape, then `pnpm exec playwright test e2e/results.spec.ts e2e/layout.spec.ts --project=chromium` | **6 / 6** |
+| d · control | `pnpm test:e2e` (merged tree, unbroken) | **0 failed** (287 passed) |
+
+**Break a — failing tests (v1 fixtures):**
+
+- `offline-mode.spec.ts` — "before-step-8 snippet: each button logs its contract line"; "after-step-8 snippet: purchase · Correct logs the coupon line only" (header shows `✓ add_to_cart` / `✗ purchase · 1 error` instead of `Quadrano · ✓ …` / `Quadrano · ✗ …`).
+- `results-offline.spec.ts` — "the banner is seen from the head before the offline boot step"; "each playground press adds one row equal to its Console group"; "the link turns the view on in the offline build"; "the view stays on after moving pages by the header link".
+- `results.spec.ts` — "the Console records for the 7 presses are equal with the view on and off" (waits for a `Console format v2` banner that never arrives), and the served-snippet row tests: "each playground press adds one row equal to its Console group"; "rows stay in reverse order of pressing and keep their own expanded state"; "a push with no problems has no lines and a pushed block"; "a visitor's own container: one press adds one row equal to its Console group"; "the two empty states are told apart by the banner"; "the banner swaps the empty state without a reload"; "another script's Console output stays out of Results"; "a group that imitates the v2 text but not the call shape adds no row"; "a foreign group nested inside a result is dropped"; "an event with no Event Definition shows as a plain row"; "markup-like text in a pushed value is shown as text"; "the banner is not a row".
+- `layout.spec.ts` — "no horizontal overflow / with the Results view on and 5 results" (also `/product/`, `/basket/`, `/checkout/`, `/thank-you/`); "menu panel itself does not scroll sideways with the Results view on"; "last Results row is reachable at 360px with 5 results".
+
+**Break b — failing tests (v1 capture script):**
+
+- The new v1-rejection tests: "a v1-shaped group adds no row; the next v2 group does" (the v1 group becomes a row); "a v1-shaped banner is not "loaded" and adds no row; a v2 banner is" (the v1 banner sets `bannerSeen`).
+- The converted stand-in tests (the v1 script rejects 6-argument groups): "a foreign group nested inside a result is dropped"; "at most 50 rows are kept, newest first"; "an entry written before the menu mounts is shown after it mounts"; `layout.spec.ts` "very long text wraps and neither page nor panel overflows".
+- The shape test "an event name holding %c and "Quadrano · " is shown verbatim".
+- Banner-dependent tests (the v1 script waits for `Console format v1`, so `bannerSeen` never turns true against the v2 fixtures): the remaining `results.spec.ts` served-snippet tests listed under break a plus "the banner is not a row"; the `layout.spec.ts` 5-results and reachability tests; and `results-offline.spec.ts` — "the banner is seen from the head before the offline boot step"; "each playground press adds one row equal to its Console group"; "the link turns the view on in the offline build"; "the view stays on after moving pages by the header link".
+
+**Break c — failing tests (v1-shaped stand-ins):**
+
+- `layout.spec.ts` — "very long text wraps and neither page nor panel overflows".
+- `results.spec.ts` — "a v1-shaped group adds no row; the next v2 group does" (its v2 control row disappears); "an event name holding %c and "Quadrano · " is shown verbatim"; "a foreign group nested inside a result is dropped"; "at most 50 rows are kept, newest first"; "an entry written before the menu mounts is shown after it mounts".
+
+**Coverage.** Every assertion changed or added in WP05 and WP06 (`git diff
+d007de3 -- e2e/*.spec.ts`) failed under at least one break: the WP05
+`offline-mode.spec.ts` headers and coupon line fail under break a; the WP06
+`results.spec.ts`/`layout.spec.ts` converted stand-ins fail under breaks b and
+c; the new v1-rejection and edge tests fail under break b (the v1 banner wait
+in "the Console records for the 7 presses are equal with the view on and off"
+fails under both a and b). No changed assertion failed under none of a–c.
+
+### NFR-005 — stale v1 text
+
+Sweep (quickstart §6) run on the merged tree:
+
+```
+rg -n "Console format v1|format v1|contract v1\.0|\(v1\.0\)" --glob '!node_modules' --glob '!.worktrees'
+rg -n "'%c[^Q]?%c %s'|\"%c[^Q]?%c %s\"" e2e site
+rg -nP "(?<!· )[✓✗⚠] (add_to_cart|purchase|newsletter_signup)" README.md e2e site .kittify/charter
+```
+
+The third sweep returns nothing (no v1 header without `Quadrano · `). Every
+remaining hit is covered by an occurrence-map entry:
+
+- `do_not_change` history — `docs/spike/preview-spike.md`; the briefing
+  (`quadrano-demo-shop-briefing.md`); the three finished missions
+  (`kitty-specs/demo-shop-01M5QW5Y/**`,
+  `kitty-specs/on-page-results-mirror-01M78JHF/**`,
+  `kitty-specs/byo-gtm-container-01M64PAZ/**`).
+- `manual_review` append-only / one-line — `docs/release-checks.md` line 330
+  (the earlier T051 v1 banner record, kept as history); the two old contracts
+  (`demo-shop-01M5QW5Y/contracts/datalayer-pushes.md` and
+  `on-page-results-mirror-01M78JHF/contracts/console-capture.md`, each keeping
+  its v1 table plus FR-011's one "Superseded by …" line).
+- Amendment-log rows — `charter.md` lines 173 (1.0.1) and 177 (2.0.0) hold the
+  v1 wording; the SC-003 filter
+  `rg -n "v1\.0|format v1" .kittify/charter/ | rg -v ':\| [0-9]+\.[0-9]+\.[0-9]+ \| 20[0-9]{2}-'`
+  prints nothing, and `charter.yaml` now names contract 1.2.
+- This mission's own artefacts — `kitty-specs/console-format-v2-01M8ST2B/**`.
+- `e2e/results.spec.ts` deliberate v1 inputs (WP06 T024) — lines 314 (the
+  v1-shaped 4-argument group), 340 and 369 (the v1 banner strings), which the
+  rejection tests write to prove they add nothing.
+- `e2e/fixtures/offline-snippets.source.md` line 28 — the provenance note that
+  the v2 fixtures' rule tables are byte-identical to the format v1 fixtures
+  built at `c15b3af4…` (2026-11-03); the plan classifies this file
+  "Regenerate / change", and the line names the v1 fixtures as history, not as
+  current behaviour.
+
+### SC-002 — `Quadrano` Console filter in desktop Chrome (Product Owner)
+
+This check cannot be run by an agent: it needs the Product Owner in desktop
+Chrome with a current v2 snippet (quickstart §4). The entry is left pending for
+them; they fill in the row and merge the pull request as the sign-off (C-003).
+
+Steps: quickstart §4 — in desktop Chrome open the shop with a v2 snippet, open
+DevTools → Console, type `Quadrano` in the filter, press all 7 playground
+buttons, and confirm the banner and 7 push groups are visible while the page's
+other output is hidden.
+
+| Date | Chrome version | Container path | Banner + 7 groups visible, other output hidden? | PO initials |
+|---|---|---|---|---|
+| pending | | | | |
+
+### Sign-off
+
+| Check | Status | PO initials |
+|---|---|---|
+| Gates, verifies, e2e on the merged tree | ✅ gates all 4 passed; verify:scenarios 8/8, verify:container 12/12, verify:offline clean, verify:results 13/13; e2e 287 passed (0 failed, 0 skipped) ≥ baseline 283 | |
+| FR-009 prove-fail (SC-004) | ✅ 26/26, 30/30 and 6/6 changed checks failed against v1; control 287 passed | |
+| NFR-005 sweep | ✅ every remaining hit is covered by an occurrence-map entry (list above) | |
+| SC-002 Chrome filter | ⏳ pending — Product Owner | |
+| Charter 2.0.0 (C-003) | ⏳ Product Owner approves and merges the pull request | |
+
+#### Text for the pull request description
+
+```markdown
+Console output format v2 only — the Results view recognises the v2 banner and
+6-argument push groups, the snippet fixtures and offline-mode checks expect v2
+headers, and README/charter now describe v2. No v1 support remains (C-001).
+
+Evidence: docs/release-checks.md, section "console-format-v2-01M8ST2B — Console
+output format v2 (WP08)" — gates/verifies green, e2e 287 passed (≥ d007de3's
+283), and all three FR-009 prove-fail breaks recorded (26/26, 30/30, 6/6).
+
+Product Owner actions: run the SC-002 desktop-Chrome `Quadrano` filter check and
+fill in its row, then approve and merge this pull request as the Charter 2.0.0
+sign-off (C-003).
+```

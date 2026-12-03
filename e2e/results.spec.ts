@@ -25,7 +25,8 @@ import { SNIPPET_BEFORE_STEP8, scriptBodyOf } from './snippets.ts';
 
 /**
  * FR-001, FR-002, FR-003, FR-007, FR-008, FR-009, FR-010, NFR-003, SC-001
- * (contracts/results-view.md, contracts/console-capture.md).
+ * (contracts/results-view.md, contracts/console-capture.md; recognised
+ * shapes: console-format-v2-01M8ST2B contracts/results-recognition.md).
  *
  * The rule that makes this suite worth having: expected text comes from the
  * Console arguments captured in the same run, never from strings typed into
@@ -305,6 +306,77 @@ test('the banner swaps the empty state without a reload', async ({ page }) => {
   expect(await rowCount(page)).toBe(0);
 });
 
+test('a v1-shaped group adds no row; the next v2 group does', async ({ page }) => {
+  await openWithResults(page);
+  await openMenu(page);
+
+  await page.evaluate(() => {
+    console.groupCollapsed('%c✓%c %s', 'color:#070', '', 'purchase');
+    console.log('a v1 line');
+    console.groupEnd();
+  });
+  expect(await rowCount(page)).toBe(0);
+
+  // Control: the same content in the v2 call shape is a row.
+  await page.evaluate(() => {
+    console.groupCollapsed('%cQuadrano%c · %c?%c %s', '', '', '', '', 'v2 control');
+    console.groupEnd();
+  });
+  await expect(page.locator('li.results__row')).toHaveCount(1);
+  await expect(page.locator('summary.results__header').nth(0)).toHaveText(
+    'Quadrano · ? v2 control',
+  );
+});
+
+test('a v1-shaped banner is not "loaded" and adds no row; a v2 banner is', async ({
+  page,
+}) => {
+  await openWithResults(page); // empty gtm.js stub: no runtime
+  await openMenu(page);
+  await expect(page.locator('p.results__empty')).toHaveText(BANNER_NOT_SEEN);
+
+  await page.evaluate(() => {
+    console.info(
+      '%cQuadrano%c · Specification %s · Version %s · Console format v1 · watching %s',
+      'font-weight:bold',
+      '',
+      'abcd2345efgh',
+      'local',
+      'dataLayer',
+    );
+  });
+  expect(await page.evaluate(() => window.__demoShopResults?.bannerSeen)).toBe(false);
+  await expect(page.locator('p.results__empty')).toHaveText(BANNER_NOT_SEEN);
+  expect(await rowCount(page)).toBe(0);
+
+  // Control: the v2 banner turns the state into "No output yet", with no row.
+  await page.evaluate(() => {
+    console.info(
+      '%cQuadrano%c · Specification %s · Version %s · Console format v2 · watching %s',
+      'font-weight:bold',
+      '',
+      'abcd2345efgh',
+      'local',
+      'dataLayer',
+    );
+  });
+  await expect(page.locator('p.results__empty')).toHaveText(NO_OUTPUT_YET);
+  expect(await rowCount(page)).toBe(0);
+
+  // Once loaded, a later v1 banner still adds no row.
+  await page.evaluate(() => {
+    console.info(
+      '%cQuadrano%c · Specification %s · Version %s · Console format v1 · watching %s',
+      'font-weight:bold',
+      '',
+      'abcd2345efgh',
+      'local',
+      'dataLayer',
+    );
+  });
+  expect(await rowCount(page)).toBe(0);
+});
+
 test("another script's Console output stays out of Results", async ({ page }) => {
   await serveSnippetAsGtm(page);
   await openWithResults(page);
@@ -331,6 +403,45 @@ test("another script's Console output stays out of Results", async ({ page }) =>
   expect(expectedResults(calls)).toHaveLength(1);
 });
 
+test('a group that imitates the v2 text but not the call shape adds no row', async ({
+  page,
+}) => {
+  await serveSnippetAsGtm(page);
+  await openWithResults(page);
+  await waitForBanner(page);
+  await openMenu(page);
+
+  await page.evaluate(() => {
+    console.groupCollapsed('Quadrano · ✓ purchase'); // 1 argument
+    console.groupEnd();
+    console.groupCollapsed('%cQuadrano%c · %c✓%c %s', '', '', '', 'purchase'); // 5 arguments
+    console.groupEnd();
+  });
+  expect(await rowCount(page)).toBe(0);
+
+  // Control: the runtime's own group for the next press does appear.
+  const calls = await recordConsole(page, async () => {
+    await page.getByRole('button', { name: 'add_to_cart', exact: true }).click();
+    await expect(page.locator('li.results__row')).toHaveCount(1);
+  });
+  const results = expectedResults(calls);
+  expect(results).toHaveLength(1);
+  expectRowMatches(await readRow(page, 0), must(results[0], 'expected result'));
+});
+
+test('an event name holding %c and "Quadrano · " is shown verbatim', async ({ page }) => {
+  await openWithResults(page);
+  await page.evaluate(() => {
+    console.groupCollapsed('%cQuadrano%c · %c?%c %s', '', '', '', '', '%cQuadrano · %s');
+    console.groupEnd();
+  });
+  await openMenu(page);
+  await expect(page.locator('li.results__row')).toHaveCount(1);
+  await expect(page.locator('summary.results__header').nth(0)).toHaveText(
+    'Quadrano · ? %cQuadrano · %s',
+  );
+});
+
 test('a foreign group nested inside a result is dropped', async ({ page }) => {
   await serveSnippetAsGtm(page);
   await openWithResults(page);
@@ -338,7 +449,7 @@ test('a foreign group nested inside a result is dropped', async ({ page }) => {
   await openMenu(page);
 
   await page.evaluate(() => {
-    console.groupCollapsed('%c?%c %s', '', '', 'outer header');
+    console.groupCollapsed('%cQuadrano%c · %c?%c %s', '', '', '', '', 'outer header');
     console.log('kept one');
     console.group('nested, not ours');
     console.log('dropped');
@@ -349,7 +460,7 @@ test('a foreign group nested inside a result is dropped', async ({ page }) => {
 
   await expect(page.locator('li.results__row')).toHaveCount(1);
   const row = page.locator('li.results__row').nth(0);
-  await expect(row.locator('summary.results__header')).toHaveText('? outer header');
+  await expect(row.locator('summary.results__header')).toHaveText('Quadrano · ? outer header');
   await expect(row.locator('p.results__line')).toHaveText(['kept one', 'kept two']);
   await expect(row.locator('pre.results__pushed')).toHaveCount(0);
 });
@@ -440,7 +551,7 @@ test('the Console records for the 7 presses are equal with the view on and off',
   await serveSnippetAsGtm(page);
   const bannerSeen = page.waitForEvent('console', {
     predicate: (message) =>
-      message.type() === 'info' && message.text().includes('Console format v1'),
+      message.type() === 'info' && message.text().includes('Console format v2'),
   });
   await page.goto('/');
   await bannerSeen;
@@ -469,15 +580,15 @@ test('at most 50 rows are kept, newest first', async ({ page }) => {
   await openWithResults(page);
   await page.evaluate(() => {
     for (let n = 1; n <= 51; n += 1) {
-      console.groupCollapsed('%c?%c %s', '', '', `entry ${n}`);
+      console.groupCollapsed('%cQuadrano%c · %c?%c %s', '', '', '', '', `entry ${n}`);
       console.groupEnd();
     }
   });
   await openMenu(page);
 
   await expect(page.locator('li.results__row')).toHaveCount(50);
-  await expect(page.locator('summary.results__header').nth(0)).toHaveText('? entry 51');
-  await expect(page.locator('summary.results__header').nth(49)).toHaveText('? entry 2');
+  await expect(page.locator('summary.results__header').nth(0)).toHaveText('Quadrano · ? entry 51');
+  await expect(page.locator('summary.results__header').nth(49)).toHaveText('Quadrano · ? entry 2');
   const entryCount = await page.evaluate(() => window.__demoShopResults?.entries.length);
   expect(entryCount).toBe(50);
 });
@@ -488,7 +599,7 @@ test('an entry written before the menu mounts is shown after it mounts', async (
   await page.addInitScript(() => {
     document.addEventListener('readystatechange', () => {
       if (document.readyState === 'interactive') {
-        console.groupCollapsed('%c?%c %s', '', '', 'before mount');
+        console.groupCollapsed('%cQuadrano%c · %c?%c %s', '', '', '', '', 'before mount');
         console.groupEnd();
       }
     });
@@ -497,6 +608,6 @@ test('an entry written before the menu mounts is shown after it mounts', async (
   await openMenu(page);
 
   await expect(page.locator('li.results__row')).toHaveCount(1);
-  await expect(page.locator('summary.results__header')).toHaveText('? before mount');
-  await expect(page.locator('#results-status')).toHaveText('? before mount');
+  await expect(page.locator('summary.results__header')).toHaveText('Quadrano · ? before mount');
+  await expect(page.locator('#results-status')).toHaveText('Quadrano · ? before mount');
 });

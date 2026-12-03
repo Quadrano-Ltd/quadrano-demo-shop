@@ -1,0 +1,139 @@
+{
+  "mission_slug": "console-format-v2-01M8ST2B",
+  "mission_number": "",
+  "mission_type": "",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Verify FR-001 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:41:25.275617+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Verify FR-002 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:41:35.218739+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Verify FR-003 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:41:44.111987+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "Verify FR-004 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:41:53.466731+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:42:02.592776+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Verify FR-006 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:42:11.597704+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Verify FR-007 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:42:20.453906+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "Verify FR-008 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:42:30.282180+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-009",
+      "description": "Verify FR-009 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:42:39.672573+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-010",
+      "description": "Verify FR-010 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:42:48.688704+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-011",
+      "description": "Verify FR-011 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:42:58.615043+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-012",
+      "description": "Verify FR-012 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:43:08.209666+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-013",
+      "description": "Verify FR-013 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Verified via implement-review loop; release evidence in docs/release-checks.md (WP08)",
+      "pass_fail": "pass",
+      "verified_by": "copilot",
+      "verified_at": "2026-12-03T06:43:17.701117+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    }
+  ],
+  "negative_invariants": []
+}
