@@ -11,6 +11,18 @@
       "title": "<auto-classified: pr_or_commit_ref>",
       "verdict": "not-applicable",
       "wp": null
+    },
+    "#Quadrano-Ltd/quadrano-web#69": {
+      "evidence_ref": "Parent issue. This mission delivers its last open scope item, 'Downstream: quadrano-demo-shop' (Results view recognition, fixtures, contract hand-over, README), merged to feat/console-format-v2 at 1c27fc0; the quadrano-gtm-template item is already ticked on the issue. Tick the demo-shop box and close the issue once the PR to main merges.",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": null,
+      "verdict": "fixed",
+      "wp": null
     }
   },
   "schema_version": 1
