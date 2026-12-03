@@ -261,6 +261,9 @@
       "last_event_id": "01M8X9HZS8C6CEQCAXCQ0DQV9P",
       "last_transition_at": "2026-12-03T06:30:35.048312+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review"
+      ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
       "shell_pid": 6964,
