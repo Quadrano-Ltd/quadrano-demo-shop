@@ -1,0 +1,80 @@
+# Occurrence map for mission console-format-v2-01M8ST2B (DIRECTIVE_035).
+#
+# Moves the shop's current-behaviour text and recognition from Console output
+# format v1 (published-artefact contract v1.0) to format v2 (contract 1.2).
+# Dated history keeps its v1 text (FR-012). See plan.md "Occurrence
+# classification" for the per-file review and research.md R-08 for why the
+# exceptions are ordered as they are. Exceptions are matched in order; the
+# first match wins.
+
+# Related occurrences governed by the same map (the schema allows one target):
+#   "contract v1.0"                               -> "contract 1.2"
+#   '%c' + marker + '%c %s'  (4-argument group)    -> '%cQuadrano%c · %c' + marker + '%c %s' (6 arguments)
+#   v1 header, e.g. "✓ purchase"                  -> v2 header, e.g. "Quadrano · ✓ purchase"
+
+target:
+  term: "Console format v1"
+  replacement: "Console format v2"
+  operation: rename
+
+categories:
+  code_symbols:
+    action: rename                  # site/src/results/console-mirror.ts; e2e/*.spec.ts; vite.config.ts comments
+  import_paths:
+    action: rename                  # none expected; no module moves
+  filesystem_paths:
+    action: manual_review           # no path changes; fixture file names stay the same
+  serialized_keys:
+    action: do_not_change           # package.json, lockfile, status files; charter.yaml has its own exception
+  cli_commands:
+    action: do_not_change           # pnpm scripts (gates, verify:*, test:e2e) unchanged (NFR-001)
+  user_facing_strings:
+    action: rename_if_user_visible  # README, charter.md; history files are pinned by exceptions below
+  tests_fixtures:
+    action: rename                  # e2e/fixtures/*.txt regenerated; offline-snippets.source.md updated
+  logs_telemetry:
+    action: do_not_change           # the runtime's Console text is Quadrano's, never edited here
+
+exceptions:
+  # --- allowed, with case-by-case review -------------------------------------
+  - path: ".kittify/charter/charter.yaml"
+    action: manual_review
+    reason: "FR-001: only QDR-005's description changes (v1.0 -> 1.2); must agree with charter.md (C-003)"
+  - path: ".kittify/charter/charter.md"
+    action: manual_review
+    reason: "FR-001/FR-002: current rules change; amendment-log rows 1.0.0-1.2.0 keep their v1 wording"
+  - path: "kitty-specs/demo-shop-01M5QW5Y/contracts/datalayer-pushes.md"
+    action: manual_review
+    reason: "FR-011: exactly one added 'Superseded by ...' line; v1 text and push shapes untouched"
+  - path: "kitty-specs/on-page-results-mirror-01M78JHF/contracts/console-capture.md"
+    action: manual_review
+    reason: "FR-011: exactly one added 'Superseded by ...' line; v1 'Shapes recognised' table untouched"
+  - path: "docs/release-checks.md"
+    action: manual_review
+    reason: "Append-only: one new dated section (FR-009 evidence, SC-002); T051, T046 and all earlier v1 records unchanged (FR-012)"
+  - path: "kitty-specs/console-format-v2-01M8ST2B/**"
+    action: manual_review
+    reason: "This mission's own artefacts"
+  - path: "e2e/results.spec.ts"
+    action: manual_review
+    reason: "FR-005/FR-009: v2 changes as for code_symbols, plus the new v1-rejection tests (WP06 T024), which deliberately write a v1-shaped group ('%c' + marker + '%c %s', 4 arguments) and a 'Console format v1' banner to prove they add nothing. Those calls are test input, not current-behaviour text; every other v1 occurrence in the file must change"
+
+  # --- dated history: never edited (FR-012) ----------------------------------
+  - path: "docs/spike/**"
+    action: do_not_change
+    reason: "Preview spike record; quotes the v1 banner as it was on its date"
+  - path: "quadrano-demo-shop-briefing.md"
+    action: do_not_change
+    reason: "Root briefing; records contract v1.0 as frozen at the time"
+  - path: "kitty-specs/demo-shop-01M5QW5Y/**"
+    action: do_not_change
+    reason: "Finished mission; v1 text is history (only datalayer-pushes.md gets FR-011's line, above)"
+  - path: "kitty-specs/on-page-results-mirror-01M78JHF/**"
+    action: do_not_change
+    reason: "Finished mission; v1 text is history (only console-capture.md gets FR-011's line, above)"
+  - path: "kitty-specs/byo-gtm-container-01M64PAZ/**"
+    action: do_not_change
+    reason: "Finished mission; v1 text is history"
+  - path: "e2e/playground.spec.ts"
+    action: do_not_change
+    reason: "Asserts push shapes, which stay governed by demo-shop datalayer-pushes.md; no Console text"

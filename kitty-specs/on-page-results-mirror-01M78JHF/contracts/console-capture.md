@@ -1,4 +1,5 @@
 # Contract: Console capture
+> Superseded by `kitty-specs/console-format-v2-01M8ST2B/contracts/results-recognition.md` for "Shapes recognised" (Console output format v2); placement, the on/off behaviour, what the script never does, the page interface and the checks below still govern.
 
 The inline head script built from `site/src/results/console-mirror.ts`. Covers FR-003, FR-005, FR-007, FR-008, FR-009, FR-011, C-001, C-002 and C-006.
 
