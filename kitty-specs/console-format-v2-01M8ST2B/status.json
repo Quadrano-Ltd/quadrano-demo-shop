@@ -2,10 +2,9 @@
   "event_count": 56,
   "last_event_id": "01M8XANR6HBAVRRNZWRHTDW8RY",
   "materialized_at": "2026-12-03T06:50:06.929987+00:00",
-  "mission_number": "3",
+  "mission_number": "",
   "mission_slug": "console-format-v2-01M8ST2B",
-  "mission_type": "software-dev",
-  "schema_version": 2,
+  "mission_type": "",
   "summary": {
     "approved": 0,
     "blocked": 0,
@@ -21,267 +20,138 @@
     "WP01": {
       "actor": "merge",
       "agent": "copilot",
-      "agent_profile": "__resolved_profile_absent__",
-      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "copilot",
       "lane": "done",
       "last_event_id": "01M8XANF88EZ84M84FSFZAGPYN",
       "last_transition_at": "2026-12-03T06:49:57.768070+00:00",
-      "model": "__resolved_model_absent__",
-      "notes": [
-        "Ready for review. charter.md -> 2.0.0 (6 current-rule replacements + 2.0.0 amendment-log row); charter.yaml QDR-005 -> contract 1.2 / Console output format v2. pnpm gates exit 0. Agreement grep clean (v1 only in amendment-log rows). Caveat: spec-kitty charter context reads the canonical main checkout (FR-010 worktree-transparency) so it renders v1 until the mission PR merges; the lane charter.md sections are verified v2 directly.",
-        "Review passed: Charter 2.0.0 matches charter-amendment.md word-for-word (version line, six current-rule locations, 2.0.0 log row appended, 1.0.0-1.2.0 rows unchanged, headings unchanged); charter.yaml QDR-005 names contract 1.2 and nothing else changed; agreement grep clean; pnpm gates all 4 passed; commit scoped docs(WP01) with reasoning and Agent trailer; scope limited to .kittify/charter/charter.md and charter.yaml."
-      ],
-      "provider": "__resolved_provider_absent__",
       "review_result": {
         "feedback_path": "C:\\Users\\barry_quadrano\\gh\\quadrano-demo-shop\\.worktrees\\console-format-v2-01M8ST2B-coord\\kitty-specs\\console-format-v2-01M8ST2B\\tasks\\WP01-charter-2-0-0\\review-cycle-1.md",
         "reference": "review-cycle://console-format-v2-01M8ST2B/WP01-charter-2-0-0/review-cycle-1.md",
         "reviewer": "copilot",
         "verdict": "approved"
       },
-      "role": "reviewer",
-      "shell_pid": 23244,
-      "shell_pid_created_at": "1796249424.5870495",
-      "subtasks": {
-        "T001": "done",
-        "T002": "done",
-        "T003": "done",
-        "T004": "done"
-      }
+      "shell_pid": 24940,
+      "shell_pid_created_at": "1796248566.522222"
     },
     "WP02": {
       "actor": "merge",
       "agent": "copilot",
-      "agent_profile": "__resolved_profile_absent__",
-      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "copilot",
       "lane": "done",
       "last_event_id": "01M8XANMG0RREJPJRCE9HBWC8P",
       "last_transition_at": "2026-12-03T06:50:03.136695+00:00",
-      "model": "__resolved_model_absent__",
-      "notes": [
-        "Ready for review",
-        "Review passed: exactly two files changed (datalayer-pushes.md, console-capture.md), each +1/0 with one verbatim Superseded-by line under its title; no other file or v1 history touched (FR-012); target contract paths resolve."
-      ],
-      "provider": "__resolved_provider_absent__",
       "review_result": {
         "feedback_path": "C:\\Users\\barry_quadrano\\gh\\quadrano-demo-shop\\.worktrees\\console-format-v2-01M8ST2B-coord\\kitty-specs\\console-format-v2-01M8ST2B\\tasks\\WP02-contract-hand-over-lines\\review-cycle-1.md",
         "reference": "review-cycle://console-format-v2-01M8ST2B/WP02-contract-hand-over-lines/review-cycle-1.md",
         "reviewer": "copilot",
         "verdict": "approved"
       },
-      "role": "reviewer",
-      "shell_pid": 8604,
-      "shell_pid_created_at": "1796250788.4613445",
-      "subtasks": {
-        "T005": "done",
-        "T006": "done",
-        "T007": "done"
-      }
+      "shell_pid": 11440,
+      "shell_pid_created_at": "1796249787.5829704"
     },
     "WP03": {
       "actor": "merge",
       "agent": "copilot",
-      "agent_profile": "__resolved_profile_absent__",
-      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "copilot",
       "lane": "done",
       "last_event_id": "01M8XANGP1NPYNT9E6RMC15FKE",
       "last_transition_at": "2026-12-03T06:49:59.233812+00:00",
-      "model": "__resolved_model_absent__",
-      "notes": [
-        "Ready for review: pnpm gates exit 0 (4/4 passed), pnpm verify:results exit 0 (13 ok), throwaway contract spec 6/6 passed and deleted, committed e2e expected-red pending WP04/WP06.",
-        "Review passed: constants match contracts/results-recognition.md char-for-char (BANNER_MARK v2, ANY_BANNER, GROUP_SHAPE v2); copyInfoWarn v2-only banner branch correct (other formats dropped, bannerSeen unchanged); copyGroupCollapsed exactly 6 args v2 shape; no v1 path (no length===4/format v1); vite.config.ts untouched; pnpm gates and pnpm verify:results both green; WP03 commit scopes to console-mirror.ts only."
-      ],
-      "provider": "__resolved_provider_absent__",
       "review_result": {
         "feedback_path": "C:\\Users\\barry_quadrano\\gh\\quadrano-demo-shop\\.worktrees\\console-format-v2-01M8ST2B-coord\\kitty-specs\\console-format-v2-01M8ST2B\\tasks\\WP03-results-view-recognises-v2-only\\review-cycle-1.md",
         "reference": "review-cycle://console-format-v2-01M8ST2B/WP03-results-view-recognises-v2-only/review-cycle-1.md",
         "reviewer": "copilot",
         "verdict": "approved"
       },
-      "role": "reviewer",
-      "shell_pid": 27724,
-      "shell_pid_created_at": "1796250813.0517795",
-      "subtasks": {
-        "T008": "done",
-        "T009": "done",
-        "T010": "done",
-        "T011": "done",
-        "T012": "done"
-      }
+      "shell_pid": 11960,
+      "shell_pid_created_at": "1796249812.9271128"
     },
     "WP04": {
       "actor": "merge",
       "agent": "copilot",
-      "agent_profile": "__resolved_profile_absent__",
-      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "copilot",
       "lane": "done",
       "last_event_id": "01M8XANJ0N7MW2VJG7HECDP8H8",
       "last_transition_at": "2026-12-03T06:50:00.597559+00:00",
-      "model": "__resolved_model_absent__",
-      "notes": [
-        "Ready for review: regenerated both offline snippet fixtures as Console output format v2 at quadrano-web 809caf0f; rule tables byte-identical; pnpm gates exit 0",
-        "Review passed: both fixtures contain Console format v2 and not v1; rule tables byte-identical to v1 (before 559B, after 580B); specIdOf() returns abcd2345efgh for both; provenance updated with full SHA 809caf0f, date, command, builtAt; no generator committed in either repo and no temp quadrano-web worktree left; pnpm gates green (lint/build/no-secrets/provenance all pass)"
-      ],
-      "provider": "__resolved_provider_absent__",
       "review_result": {
         "feedback_path": "C:\\Users\\barry_quadrano\\gh\\quadrano-demo-shop\\.worktrees\\console-format-v2-01M8ST2B-coord\\kitty-specs\\console-format-v2-01M8ST2B\\tasks\\WP04-v2-snippet-fixtures\\review-cycle-1.md",
         "reference": "review-cycle://console-format-v2-01M8ST2B/WP04-v2-snippet-fixtures/review-cycle-1.md",
         "reviewer": "copilot",
         "verdict": "approved"
       },
-      "role": "reviewer",
-      "shell_pid": 13236,
-      "shell_pid_created_at": "1796250840.0426028",
-      "subtasks": {
-        "T013": "done",
-        "T014": "done",
-        "T015": "done",
-        "T016": "done",
-        "T017": "done"
-      }
+      "shell_pid": 14776,
+      "shell_pid_created_at": "1796249856.0635614"
     },
     "WP05": {
       "actor": "merge",
       "agent": "copilot",
-      "agent_profile": "__resolved_profile_absent__",
-      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "copilot",
       "lane": "done",
       "last_event_id": "01M8XANNNZ18HH625NFXC6BBG0",
       "last_transition_at": "2026-12-03T06:50:04.351490+00:00",
-      "model": "__resolved_model_absent__",
-      "notes": [
-        "- 2026-12-02T22:56:24Z – copilot – shell_pid=11200 – Green: pnpm exec playwright test e2e/offline-mode.spec.ts --project=offline => 7 passed (0 failed, 0 skipped). v1-fixture break (git restore --source=d007de3 --worktree -- e2e/fixtures/offline-snippet-*.txt, then same test): 2 failed / 2 expected, 5 passed. Failing tests: (1) before-step-8 snippet: each button logs its contract line — received '✓ add_to_cart', expected 'Quadrano · ✓ add_to_cart'; (2) after-step-8 snippet: purchase · Correct logs the coupon line only — received '✗ purchase · 1 error', expected 'Quadrano · ✗ purchase · 1 error'. Fixtures reverted via git restore --worktree; only e2e/offline-mode.spec.ts remains modified.",
-        "Ready for review",
-        "Review passed: groups() renders full v2 header via consoleText (no args[3]/[5], no marker regex); 7 button + coupon headers byte-exact vs contracts/console-output.md; details unchanged (FR-013); green run 7/7; v1-fixture break = exactly 2 header tests failed as expected (FR-009); pnpm gates 4/4; commit touches only e2e/offline-mode.spec.ts"
-      ],
-      "provider": "__resolved_provider_absent__",
       "review_result": {
         "feedback_path": "C:\\Users\\barry_quadrano\\gh\\quadrano-demo-shop\\.worktrees\\console-format-v2-01M8ST2B-coord\\kitty-specs\\console-format-v2-01M8ST2B\\tasks\\WP05-offline-mode-checks-v2-headers\\review-cycle-1.md",
         "reference": "review-cycle://console-format-v2-01M8ST2B/WP05-offline-mode-checks-v2-headers/review-cycle-1.md",
         "reviewer": "copilot",
         "verdict": "approved"
       },
-      "role": "reviewer",
-      "shell_pid": 23480,
-      "shell_pid_created_at": "1796253539.9052637",
-      "subtasks": {
-        "T018": "done",
-        "T019": "done",
-        "T020": "done",
-        "T021": "done"
-      }
+      "shell_pid": 11200,
+      "shell_pid_created_at": "1796251083.2399285"
     },
     "WP06": {
       "actor": "merge",
       "agent": "copilot",
-      "agent_profile": "__resolved_profile_absent__",
-      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "copilot",
       "lane": "done",
       "last_event_id": "01M8XANPYRCDMXN25YJB5P3JY9",
       "last_transition_at": "2026-12-03T06:50:05.656048+00:00",
-      "model": "__resolved_model_absent__",
-      "notes": [
-        "- 2026-12-02T23:16:12Z – copilot – shell_pid=27836 – FR-009 break b (v1 capture script): git restore --source=d007de3 --worktree -- site/src/results/console-mirror.ts; pnpm exec playwright test e2e/results.spec.ts e2e/layout.spec.ts --project=chromium -> 26 failed / 29 passed. Failed incl. 'a v1-shaped group adds no row', 'a v1-shaped banner is not loaded', all served-snippet banner-wait tests, converted stand-in tests (foreign group nested, at most 50 rows, before mount, very long text), and 'a group that imitates the v2 text' (fails at waitForBanner, not the arg-count assertion). Reverted.",
-        "- 2026-12-02T23:16:30Z – copilot – shell_pid=27836 – FR-009 break a (v1 fixtures): git restore --source=d007de3 --worktree -- e2e/fixtures/offline-snippet-before-step8.txt; pnpm exec playwright test e2e/results.spec.ts --project=chromium -g 'equal with the view on and off|playground press|own container|banner' -> 6 failed / 1 passed. Failed: each playground press, visitor's own container, two empty states told apart by the banner, banner swaps empty state, banner is not a row, Console records equal with view on and off (all time out waiting for Console format v2 / waitForBanner). Reverted.",
-        "- 2026-12-02T23:16:33Z – copilot – shell_pid=27836 – FR-009 break c (v1 stand-ins): rewrote the four converted stand-in group calls back to '%c?%c %s', '', '', x; pnpm exec playwright test e2e/results.spec.ts e2e/layout.spec.ts --project=chromium -> 4 failed / 51 passed. Failed: very long text wraps, foreign group nested inside a result, at most 50 rows, entry written before the menu mounts (each gets no row / header mismatch). Reverted with git restore.",
-        "- 2026-12-02T23:16:53Z – copilot – shell_pid=27836 – T026 full suite: pnpm test:e2e -> 285 passed / 2 failed, both in e2e/offline-mode.spec.ts (WP05, not merged into lane-e) expecting v1 headers. Alternative (WP05 absent): pnpm test:e2e --project=chromium --project=container-x10 -> 275 passed; pnpm exec playwright test e2e/results-offline.spec.ts --project=offline -> 5 passed. NFR-002 count: d007de3 baseline 283 tests, lane-e 287 tests (>= baseline).",
-        "- 2026-12-02T23:16:56Z – copilot – shell_pid=27836 – T022 contract pointers: results.spec.ts header now cites console-format-v2-01M8ST2B contracts/results-recognition.md (recognised shapes) alongside results-view.md and console-capture.md. results-setting.spec.ts and results-offline.spec.ts pointers left unchanged - 'pointer still current' (their comments concern the setting, link and capture placement, still governed by console-capture.md). layout.spec.ts needs no pointer.",
-        "Ready for review",
-        "Review passed: banner wait is v2; all stand-ins use the 6-argument v2 shape with Quadrano headers; four new negative tests each carry an in-test positive control; test count 287 >= 283 (d007de3 baseline); break-b proves 26 failures against the v1 capture script including all four new tests; pnpm gates pass (lint/build/no-secrets/provenance); diff touches only owned files (results.spec.ts, layout.spec.ts)."
-      ],
-      "provider": "__resolved_provider_absent__",
       "review_result": {
         "feedback_path": "C:\\Users\\barry_quadrano\\gh\\quadrano-demo-shop\\.worktrees\\console-format-v2-01M8ST2B-coord\\kitty-specs\\console-format-v2-01M8ST2B\\tasks\\WP06-results-checks-v2-and-v1-rejection\\review-cycle-1.md",
         "reference": "review-cycle://console-format-v2-01M8ST2B/WP06-results-checks-v2-and-v1-rejection/review-cycle-1.md",
         "reviewer": "copilot",
         "verdict": "approved"
       },
-      "role": "reviewer",
-      "shell_pid": 24648,
-      "shell_pid_created_at": "1796253564.6055872",
-      "subtasks": {
-        "T022": "done",
-        "T023": "done",
-        "T024": "done",
-        "T025": "done",
-        "T026": "done"
-      }
+      "shell_pid": 27836,
+      "shell_pid_created_at": "1796251972.6031666"
     },
     "WP07": {
       "actor": "merge",
       "agent": "copilot",
-      "agent_profile": "__resolved_profile_absent__",
-      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "copilot",
       "lane": "done",
       "last_event_id": "01M8XANK8GAH4WVP5E0585FYP0",
       "last_transition_at": "2026-12-03T06:50:01.873454+00:00",
-      "model": "__resolved_model_absent__",
-      "notes": [
-        "Ready for review",
-        "Review passed: README stage-loop, scenario table and newsletter_signup headers are all v2 (Quadrano prefix); paraphrases unchanged (FR-013); regex tip replaced with plain Quadrano filter; Q&A describes v2 as current; exact-text link resolves to contracts/console-output.md; no regex/v1/frozen fragments remain; pnpm gates green (lint, build, no-secrets, provenance); WP07 commit touches only README.md."
-      ],
-      "provider": "__resolved_provider_absent__",
       "review_result": {
         "feedback_path": "C:\\Users\\barry_quadrano\\gh\\quadrano-demo-shop\\.worktrees\\console-format-v2-01M8ST2B-coord\\kitty-specs\\console-format-v2-01M8ST2B\\tasks\\WP07-readme-describes-v2\\review-cycle-1.md",
         "reference": "review-cycle://console-format-v2-01M8ST2B/WP07-readme-describes-v2/review-cycle-1.md",
         "reviewer": "copilot",
         "verdict": "approved"
       },
-      "role": "reviewer",
-      "shell_pid": 24144,
-      "shell_pid_created_at": "1796250865.650607",
-      "subtasks": {
-        "T027": "done",
-        "T028": "done",
-        "T029": "done",
-        "T030": "done"
-      }
+      "shell_pid": 17640,
+      "shell_pid_created_at": "1796249893.138343"
     },
     "WP08": {
       "actor": "merge",
       "agent": "copilot",
-      "agent_profile": "__resolved_profile_absent__",
-      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "copilot",
       "lane": "done",
       "last_event_id": "01M8XANR6HBAVRRNZWRHTDW8RY",
       "last_transition_at": "2026-12-03T06:50:06.929987+00:00",
-      "model": "__resolved_model_absent__",
-      "notes": [
-        "Ready for review",
-        "Review passed: append-only docs/release-checks.md (156+/0-), gates 4/4 green, e2e re-run 287 passed/0 failed/0 skipped >= baseline 283, FR-009 a/b/c+control recorded, NFR-005 accounted, SC-002 pending, scope clean"
-      ],
-      "provider": "__resolved_provider_absent__",
       "review_result": {
         "feedback_path": "C:\\Users\\barry_quadrano\\gh\\quadrano-demo-shop\\.worktrees\\console-format-v2-01M8ST2B-coord\\kitty-specs\\console-format-v2-01M8ST2B\\tasks\\WP08-release-evidence\\review-cycle-1.md",
         "reference": "review-cycle://console-format-v2-01M8ST2B/WP08-release-evidence/review-cycle-1.md",
         "reviewer": "copilot",
         "verdict": "approved"
       },
-      "role": "reviewer",
-      "shell_pid": 21324,
-      "shell_pid_created_at": "1796279479.3653321",
-      "subtasks": {
-        "T031": "done",
-        "T032": "done",
-        "T033": "done",
-        "T034": "done",
-        "T035": "done"
-      }
+      "shell_pid": 6964,
+      "shell_pid_created_at": "1796277304.18846"
     }
   }
 }
