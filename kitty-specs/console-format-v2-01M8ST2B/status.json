@@ -160,7 +160,8 @@
       "model": "__resolved_model_absent__",
       "notes": [
         "- 2026-12-02T22:56:24Z – copilot – shell_pid=11200 – Green: pnpm exec playwright test e2e/offline-mode.spec.ts --project=offline => 7 passed (0 failed, 0 skipped). v1-fixture break (git restore --source=d007de3 --worktree -- e2e/fixtures/offline-snippet-*.txt, then same test): 2 failed / 2 expected, 5 passed. Failing tests: (1) before-step-8 snippet: each button logs its contract line — received '✓ add_to_cart', expected 'Quadrano · ✓ add_to_cart'; (2) after-step-8 snippet: purchase · Correct logs the coupon line only — received '✗ purchase · 1 error', expected 'Quadrano · ✗ purchase · 1 error'. Fixtures reverted via git restore --worktree; only e2e/offline-mode.spec.ts remains modified.",
-        "Ready for review"
+        "Ready for review",
+        "Review passed: groups() renders full v2 header via consoleText (no args[3]/[5], no marker regex); 7 button + coupon headers byte-exact vs contracts/console-output.md; details unchanged (FR-013); green run 7/7; v1-fixture break = exactly 2 header tests failed as expected (FR-009); pnpm gates 4/4; commit touches only e2e/offline-mode.spec.ts"
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
