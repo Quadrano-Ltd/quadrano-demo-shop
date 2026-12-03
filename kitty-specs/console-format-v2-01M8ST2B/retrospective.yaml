@@ -1,0 +1,144 @@
+schema_version: 1
+mission_id: 01M8ST2B3VPTT0SWCW2QM4F85G
+mission_slug: console-format-v2-01M8ST2B
+mission_number: 3
+friendly_name: Console output format v2
+mission_type: software-dev
+target_branch: feat/console-format-v2
+created_at: '2026-12-03T06:51:01.480892+00:00'
+created_by:
+  kind: runtime
+  id: spec-kitty-generator
+  display: Spec Kitty Generator
+provenance:
+  kind: runtime_post_completion
+  invoked_at: '2026-12-03T06:51:01.480892+00:00'
+  policy_resolved_from:
+    enabled: <default>
+    timing: <default>
+    failure_policy: <default>
+    write_record: <default>
+    generate_proposals: <default>
+    apply_proposals: <default>
+    permissions.write_record: <default>
+    permissions.inspect_mission_artifacts: <default>
+    permissions.propose_glossary_changes: <default>
+    permissions.propose_drg_changes: <default>
+    permissions.propose_doctrine_changes: <default>
+    permissions.apply_low_risk_changes: <default>
+    permissions.apply_structural_changes: <default>
+    precedence: <default>
+    generator: <default>
+policy_source:
+  enabled: <default>
+  timing: <default>
+  failure_policy: <default>
+  write_record: <default>
+  generate_proposals: <default>
+  apply_proposals: <default>
+  permissions.write_record: <default>
+  permissions.inspect_mission_artifacts: <default>
+  permissions.propose_glossary_changes: <default>
+  permissions.propose_drg_changes: <default>
+  permissions.propose_doctrine_changes: <default>
+  permissions.apply_low_risk_changes: <default>
+  permissions.apply_structural_changes: <default>
+  precedence: <default>
+  generator: <default>
+findings_status: has_findings
+helped:
+- id: h-009
+  category: doc
+  summary: analysis-report.md present with no recorded findings
+  evidence_refs:
+  - e-014
+  details: An analysis-report.md artifact is present and its frontmatter records zero findings with a resolved verdict —
+    the analysis raised nothing.
+- id: h-001
+  category: implementation
+  summary: WP01 completed without rejection cycles
+  evidence_refs:
+  - e-013
+- id: h-002
+  category: implementation
+  summary: WP02 completed without rejection cycles
+  evidence_refs:
+  - e-013
+- id: h-003
+  category: implementation
+  summary: WP03 completed without rejection cycles
+  evidence_refs:
+  - e-013
+- id: h-004
+  category: implementation
+  summary: WP04 completed without rejection cycles
+  evidence_refs:
+  - e-013
+- id: h-005
+  category: implementation
+  summary: WP05 completed without rejection cycles
+  evidence_refs:
+  - e-013
+- id: h-006
+  category: implementation
+  summary: WP06 completed without rejection cycles
+  evidence_refs:
+  - e-013
+- id: h-007
+  category: implementation
+  summary: WP07 completed without rejection cycles
+  evidence_refs:
+  - e-013
+- id: h-008
+  category: implementation
+  summary: WP08 completed without rejection cycles
+  evidence_refs:
+  - e-013
+not_helpful: []
+gaps: []
+proposals: []
+evidence_refs:
+- id: e-001
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/meta.json
+- id: e-002
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/spec.md
+- id: e-003
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/plan.md
+- id: e-004
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/tasks.md
+- id: e-005
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/tasks/WP01-charter-2-0-0.md
+- id: e-006
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/tasks/WP02-contract-hand-over-lines.md
+- id: e-007
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/tasks/WP03-results-view-recognises-v2-only.md
+- id: e-008
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/tasks/WP04-v2-snippet-fixtures.md
+- id: e-009
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/tasks/WP05-offline-mode-checks-v2-headers.md
+- id: e-010
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/tasks/WP06-results-checks-v2-and-v1-rejection.md
+- id: e-011
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/tasks/WP07-readme-describes-v2.md
+- id: e-012
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/tasks/WP08-release-evidence.md
+- id: e-013
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/status.events.jsonl
+- id: e-014
+  kind: file
+  path: kitty-specs/console-format-v2-01M8ST2B/analysis-report.md
+generator_version: '1.0'
+provenance_history: []
