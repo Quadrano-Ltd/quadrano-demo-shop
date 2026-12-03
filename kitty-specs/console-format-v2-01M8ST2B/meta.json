@@ -27,6 +27,7 @@
   "purpose_context": "On 2026-12-01 Quadrano released Console output format v2 (published-artefact contract 1.2), in which every push group header starts with a 'Quadrano · ' label. The demo shop's charter, on-page Results mirror, snippet fixtures, end-to-end checks and docs all still expect v1, so the Results view stays empty against current snippets and reviews would treat correct v2 output as a regression. This mission moves the shop to v2 only, with no v1 support kept.",
   "purpose_tldr": "Move the demo shop from Console output format v1 to v2 so its Results view, checks and docs match what Quadrano's runtime now writes.",
   "slug": "console-format-v2-01M8ST2B",
+  "status_phase": "1",
   "target_branch": "feat/console-format-v2",
   "topology": "coord",
   "vcs": "git",
